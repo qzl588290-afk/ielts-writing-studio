@@ -2,7 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#184e59" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="IELTS 7.5" />
   <title>IELTS Writing Studio · 雅思写作 7.0–7.5 冲刺工作台</title>
   <style>
     :root {
@@ -658,20 +662,36 @@
       flex-wrap: wrap;
     }
     .lex-old {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--rose);
       background: var(--rose-soft);
-      padding: 2px 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .lex-mid {
+      font-size: 12.5px;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 3px 8px;
       border-radius: 6px;
       font-weight: 600;
     }
     .lex-new {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--green);
       background: var(--green-soft);
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 6px;
       font-weight: 700;
+    }
+    .band-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0.85;
+      margin-right: 4px;
+      letter-spacing: 0.2px;
     }
     .lex-example {
       font-family: var(--font-serif);
@@ -771,6 +791,57 @@
       padding: 0 3px;
       border-radius: 3px;
       font-weight: 700;
+    }
+    .template-sample-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .tpl-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-muted);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tpl-box.sample-box {
+      border-left: 3px solid var(--accent);
+      background: var(--bg-elevated);
+    }
+    .tpl-para {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text);
+      margin: 0;
+    }
+    .tpl-para + .tpl-para { margin-top: 8px; }
+    .tpl-label {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+    .tpl-slot {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    @media (max-width: 900px) {
+      .template-sample-grid { grid-template-columns: 1fr; }
     }
 
     /* Model Essays & Annotations */
@@ -893,10 +964,52 @@
       .three-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
-      .topbar { padding: 10px 14px; flex-wrap: wrap; }
-      .container { padding: 14px; }
+      .topbar {
+        padding: 10px 14px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .brand-sub { display: none; }
+      .nav-tabs {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        border-radius: 0;
+        border-top: 1px solid var(--border);
+        background: var(--bg-elevated);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+      }
+      .nav-tab {
+        padding: 8px 4px;
+        font-size: 11.5px;
+        text-align: center;
+      }
+      .container { padding: 12px 12px 86px; }
+      .card-header { padding: 12px 14px; }
+      .card-body { padding: 14px; }
       .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .two-col, .three-col { grid-template-columns: 1fr; }
+      #tab-models .two-col { grid-template-columns: 1fr !important; }
+      .select-input, .text-input {
+        width: 100%;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        font-size: 16px;
+      }
+      .essay-textarea {
+        min-height: 280px;
+        padding: 14px;
+        font-size: 16px;
+      }
+      .side-pane { max-height: none; }
+      .toast { bottom: 76px; right: 14px; left: 14px; text-align: center; }
+      .modal-backdrop { padding: 10px; }
+      .modal-body { padding: 14px; }
     }
   </style>
 </head>
@@ -1099,7 +1212,7 @@
           <h3 class="card-title">🏛️ Band 7.0–7.5 全题型结构蓝图 & 提分逻辑</h3>
           <div class="segmented" id="structTaskFilter">
             <button class="active" data-stask="task2">Task 2 五大题型</button>
-            <button data-stask="task1">Task 1 六类图表</button>
+            <button data-stask="task1">Task 1 全七类图表</button>
           </div>
         </div>
         <div class="card-body">
@@ -1137,8 +1250,11 @@
 
       <div class="card" style="margin-bottom:18px;">
         <div class="card-header">
-          <h3 class="card-title">💎 Band 6.5 泛词 → Band 7.5+ 精准学术升级对照</h3>
-          <input type="text" class="text-input" id="lexSearchInput" placeholder="搜索英文词或中文含义（如 important / 解决 / 环保）..." style="min-width:260px;" />
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h3 class="card-title">💎 Band 6.0 → 6.5 → 7.5 阶梯替换语料库</h3>
+            <span class="badge badge-accent" id="lexCountBadge">48 组阶梯替换</span>
+          </div>
+          <input type="text" class="text-input" id="lexSearchInput" placeholder="搜索 6.0/6.5/7.5 英文词或中文含义（如 cause / 解决 / 下降 / 昂贵）..." style="min-width:290px;" />
         </div>
         <div class="card-body">
           <div class="filter-bar" id="lexCatPills"></div>
@@ -1979,8 +2095,92 @@
       {
         pattern: /\bdo harm to\b/gi,
         label: "do harm to",
-        reason: "较初级的动宾短语",
+        reason: "较初级的 6.0 动宾短语",
         upgrades: ["undermine", "erode", "impair", "be detrimental to"]
+      },
+      {
+        pattern: /\bsolve the problem\b|\bsolve this problem\b/gi,
+        label: "solve the/this problem",
+        reason: "高频 6.0 套话，建议按语境区分“缓解/应对/纠正”",
+        upgrades: ["tackle this pressing issue", "mitigate the adverse impact", "address the root causes"]
+      },
+      {
+        pattern: /\bmake .* worse\b/gi,
+        label: "make ... worse",
+        reason: "Band 6.0 基础表达，可升级为精准学术动词",
+        upgrades: ["exacerbate", "aggravate", "compound"]
+      },
+      {
+        pattern: /\bgo up\b|\bgoes up\b|\bwent up\b/gi,
+        label: "go up / went up",
+        reason: "口语短语，Task 1/2 学术写作应避免",
+        upgrades: ["climb steadily", "surge markedly", "escalate"]
+      },
+      {
+        pattern: /\bgo down\b|\bgoes down\b|\bwent down\b/gi,
+        label: "go down / went down",
+        reason: "口语短语，建议替换为精准下降动词",
+        upgrades: ["decline steadily", "plummet", "contract"]
+      },
+      {
+        pattern: /\bvery expensive\b|\btoo expensive\b/gi,
+        label: "very/too expensive",
+        reason: "Band 6.0 修饰，7.5 可用高精准度形容词",
+        upgrades: ["prohibitively expensive", "costly", "financially burdensome"]
+      },
+      {
+        pattern: /\bvery cheap\b/gi,
+        label: "very cheap",
+        reason: "带廉价口语感，学术语境优先强调可负担性或性价比",
+        upgrades: ["affordable", "cost-effective", "economically accessible"]
+      },
+      {
+        pattern: /\bvery fast\b|\bvery quickly\b/gi,
+        label: "very fast / quickly",
+        reason: "very + 基础副词，信息密度偏低",
+        upgrades: ["rapidly", "at an unprecedented pace", "exponentially"]
+      },
+      {
+        pattern: /\bhelp people\b|\bhelp students\b/gi,
+        label: "help people / students",
+        reason: "基础泛动词，可升级为更具学术张力的使能动词",
+        upgrades: ["enable individuals to", "empower learners to", "facilitate"]
+      },
+      {
+        pattern: /\bstop people from\b|\bstop .* from\b/gi,
+        label: "stop ... from",
+        reason: "6.0 常用表达，可按力度替换为遏制/威慑类动词",
+        upgrades: ["deter ... from", "curb", "prevent ... from"]
+      },
+      {
+        pattern: /\bmany people think\b|\bsome people think\b/gi,
+        label: "many/some people think",
+        reason: "6.0 开头模板句，容易显得单调",
+        upgrades: ["proponents contend that", "it is widely argued that", "advocates maintain that"]
+      },
+      {
+        pattern: /\bbig impact\b|\bbig effect\b|\bhuge impact\b/gi,
+        label: "big/huge impact",
+        reason: "big/huge 偏口语，学术搭配用 profound / far-reaching",
+        upgrades: ["profound impact", "far-reaching implications", "pronounced effect"]
+      },
+      {
+        pattern: /\buse money\b|\bspend a lot of money\b/gi,
+        label: "use / spend a lot of money",
+        reason: "政府或机构预算语境应使用财政动词",
+        upgrades: ["allocate substantial funding to", "devote public expenditure to", "channel resources into"]
+      },
+      {
+        pattern: /\bvery hard\b|\bvery difficult\b/gi,
+        label: "very hard / difficult",
+        reason: "6.0 泛修饰，可替换为精准难度词",
+        upgrades: ["daunting", "formidable", "arduous", "challenging"]
+      },
+      {
+        pattern: /\bobvious\b|\bobviously\b/gi,
+        label: "obvious / obviously",
+        reason: "语气偏武断，学术写作建议用更克制的强调词",
+        upgrades: ["evident", "undeniably", "manifestly", "clearly"]
       }
     ];
 
@@ -2001,7 +2201,7 @@
       "has","had","more","many","much","such","may","should","must","very","between","through","while","where","both"
     ]);
 
-    /* ---------------- STRUCTURE BLUEPRINTS ---------------- */
+    /* ---------------- STRUCTURE BLUEPRINTS (ALL 5 TASK 2 + ALL 7 TASK 1 TYPES WITH TEMPLATES & SAMPLES) ---------------- */
     const BLUEPRINTS = {
       task2: {
         opinion: {
@@ -2012,8 +2212,21 @@
           steps: [
             { title: "Paragraph 1 · Introduction (35–45词)", desc: "改写题目背景（1句）+ 明确个人立场与核心逻辑预告（1句）。", tip: "用 Although..., I contend that... 一句话同时呈现思辨与清晰立场。" },
             { title: "Paragraph 2 · Body 1 核心论证 (90–105词)", desc: "Topic Sentence 亮出主论点 → 因果机制解释（Why/How）→ 具体例证 → 回扣立场。", tip: "切忌在一个自然段堆 3 个浅尝辄止的点，写透 1–2 个逻辑链更拿高分！" },
-            { title: "Paragraph 3 · Body 2 深化或让步反驳 (90–105词)", desc: "Admittedly, 对立面有其合理性... However, 更深层的问题/反制理由在于...", tip: "让步反驳段是考官判定 TR 7.5+ 的强信号。" },
+            { title: "Paragraph 3 · Body 2 让步与反驳 (90–105词)", desc: "Admittedly, 对立面有其合理性... However, 更深层的问题/反制理由在于...", tip: "让步反驳段是考官判定 TR 7.5+ 的强信号。" },
             { title: "Paragraph 4 · Conclusion (35–45词)", desc: "换词重申核心立场 + 简要收束前文两个支点，不引入全新论据。", tip: "可用 Rather than viewing A and B as mutually exclusive... 高级收尾。" }
+          ],
+          template: [
+            { tag: "Intro", text: "In contemporary society, it is frequently contended that [改写题干观点]. While [简述对立面合理之处], I strongly agree / largely disagree with this assertion because [核心理由 1] and [核心理由 2]." },
+            { tag: "Body 1", text: "The primary rationale supporting my stance lies in [核心论点 1]. Specifically, [解释内在因果机制], thereby [引出结果]. A case in point is [具体国家/行业/生活实例], which demonstrates how [回扣论点]." },
+            { tag: "Body 2", text: "Admittedly, opponents raise a valid point when they highlight [让步承认对立面]. Nevertheless, relying solely on this perspective overlooks [关键反驳点]. In practice, [用更深层的长远影响或现实边界反制]." },
+            { tag: "Conclusion", text: "In conclusion, although [重申让步维度], I remain convinced that [换词重申核心立场]. Striking a pragmatic balance through [简要呼应方向] offers the most sustainable way forward." }
+          ],
+          samplePrompt: "Universities should focus solely on preparing students for future careers rather than teaching theoretical subjects. To what extent do you agree or disagree?",
+          sample: [
+            { tag: "Intro", text: "As graduate job markets grow more competitive, some argue that universities should dedicate themselves exclusively to vocational training. While practical employability is undeniably vital, I strongly disagree with eliminating theoretical disciplines, as they cultivate analytical adaptability and drive long-term innovation." },
+            { tag: "Body 1", text: "The primary case for preserving theoretical subjects lies in their capacity to develop transferable cognitive skills. Specific technical tools often become obsolete within a decade; by contrast, disciplines such as mathematics, philosophy, and pure sciences train students in rigorous reasoning and complex problem-solving, thereby enabling them to adapt across shifting industries. A case in point is the technology sector, where many breakthroughs in artificial intelligence stem from foundational mathematics rather than narrow coding courses." },
+            { tag: "Body 2", text: "Admittedly, critics rightly note that purely academic curricula can leave graduates underprepared for immediate workplace demands. Nevertheless, reducing higher education solely to job training would be shortsighted. Universities serve not only as training centres for employers, but also as incubators of civic literacy and scientific discovery. Integrating internships into broad academic degrees addresses employability without sacrificing intellectual depth." },
+            { tag: "Conclusion", text: "In conclusion, although career readiness deserves meaningful attention, restricting universities to vocational instruction would undermine both individual adaptability and societal progress. A balanced curriculum that pairs theoretical rigour with applied experience remains far more valuable." }
           ]
         },
         discussion: {
@@ -2023,9 +2236,22 @@
           tip: "7.5 破局法：开头段就亮明个人观点！把你**不同意**的一方放在 Body 1（用客观归因语气 Proponents argue...），把你**支持**的一方放在 Body 2（用更强的语气 Nevertheless, the stronger case lies in...）。",
           steps: [
             { title: "Paragraph 1 · Introduction (40–50词)", desc: "改写双方争议焦点 + 明确给出自己倾向哪一方。", tip: "避免空洞的 'This essay will discuss both views'，直接亮观点。" },
-            { title: "Paragraph 2 · Body 1 对立观点剖析 (90词)", desc: "客观充分阐述另一方为何有理（不可草草敷衍，否则 TR 失分）。", tip: "多用归因动词：Advocates point to... / This stance is grounded in..." },
-            { title: "Paragraph 3 · Body 2 己方认同观点 (100词)", desc: "用 Nevertheless / On balance 转折，给出更具决定性的论据与具体场景。", tip: "在此段结尾点明为何该方考量更具长远权重。" },
+            { title: "Paragraph 2 · Body 1 观点 A（非己方优先）(90词)", desc: "客观充分阐述另一方为何有理（不可草草敷衍，否则 TR 失分）。", tip: "多用归因动词：Advocates point to... / This stance is grounded in..." },
+            { title: "Paragraph 3 · Body 2 观点 B（己方认同）(100词)", desc: "用 Nevertheless / On balance 转折，给出更具决定性的论据与具体场景。", tip: "在此段结尾点明为何该方考量更具长远权重。" },
             { title: "Paragraph 4 · Conclusion (35–45词)", desc: "总结双方张力，坚定重申己方立场或提出落地条件。", tip: "保持和开头段立场 100% 一致。" }
+          ],
+          template: [
+            { tag: "Intro", text: "Public debate continues over whether [观点 A] or [观点 B]. Although [观点 A] holds merit in terms of [具体方面], I contend that [观点 B] represents a more compelling long-term priority." },
+            { tag: "Body 1", text: "Proponents of [观点 A] base their argument primarily on [原因 1]. They point out that [展开解释], which can help [正面效果]. Furthermore, [补充第二层支撑], making this approach appealing in [具体场景]." },
+            { tag: "Body 2", text: "Nevertheless, a stronger case can be made for [观点 B]. Unlike [对比观点 A 的局限], [观点 B] directly addresses [更核心的问题], thereby yielding [更持久的价值]. For instance, [具体事例], underscoring why this perspective carries greater weight." },
+            { tag: "Conclusion", text: "In conclusion, while advocates of [观点 A] highlight legitimate concerns regarding [关键词], I believe [观点 B] delivers broader and more enduring benefits for society as a whole." }
+          ],
+          samplePrompt: "Some people think governments should fund arts such as museums and theatres, while others believe public money should be spent only on essential services like healthcare and roads. Discuss both views and give your own opinion.",
+          sample: [
+            { tag: "Intro", text: "Competing demands on national budgets frequently spark debate over whether authorities should subsidise cultural institutions or devote tax revenue exclusively to essential services. Although healthcare and infrastructure clearly warrant top priority, I contend that modest public investment in the arts remains vital for a flourishing society." },
+            { tag: "Body 1", text: "Advocates of restricting public spending to core services ground their stance in fiscal pragmatism. When hospitals face chronic understaffing and commuter rail networks deteriorate, channelling taxpayers' funds into opera houses or galleries can appear inequitable. Critics further argue that cultural venues primarily serve wealthier urbanites and should therefore rely on ticket sales and private patronage rather than state subsidies." },
+            { tag: "Body 2", text: "Nevertheless, treating essential services and cultural funding as mutually exclusive overlooks the wider economic and civic value of the arts. Publicly accessible museums, libraries, and community theatres preserve intangible heritage and foster cross-cultural empathy across socioeconomic groups. Moreover, cultural districts generate substantial tourism revenue and local jobs, often returning more to municipal economies than they cost. A case in point is London, where free national museums attract millions of visitors annually and sustain thriving hospitality sectors." },
+            { tag: "Conclusion", text: "In conclusion, while essential services must always claim the lion's share of public expenditure, defunding the arts altogether would be shortsighted. Allocating a small yet protected portion of budgets to culture enriches both civic identity and long-term economic vitality." }
           ]
         },
         "adv-disadv": {
@@ -2038,6 +2264,19 @@
             { title: "Paragraph 2 · Body 1 权重较轻的一方 (85–95词)", desc: "Admittedly 开头，诚恳讨论次要方的 1–2 个现实问题。", tip: "交代该弊端的适用范围或可通过措施缓解。" },
             { title: "Paragraph 3 · Body 2 权重更重的一方 (100–110词)", desc: "Nevertheless, these drawbacks are outweighed by... 重点展开核心红利/危害。", tip: "用具体受众或长远社会影响来支撑‘权重更高’。" },
             { title: "Paragraph 4 · Conclusion (35–45词)", desc: "归纳净效应（net benefits / overall cost），重申判断。", tip: "可顺带一句展望，画龙点睛。" }
+          ],
+          template: [
+            { tag: "Intro", text: "In recent decades, [改写社会趋势/现象] has become increasingly prevalent. Although this shift entails certain [弊端/利好], I believe its [优势/弊端] clearly outweigh its [弊端/优势]." },
+            { tag: "Body 1", text: "Admittedly, [趋势] brings notable [局限/次要优势]. Chief among these is [次要点 1], which may lead to [影响]. Additionally, [次要点 2]; however, many of these concerns can be partially mitigated through [缓解条件]." },
+            { tag: "Body 2", text: "Nevertheless, these shortcomings are far outweighed by the transformative [核心优势/严重代价] that [趋势] generates. Most significantly, [核心论点 1 + 因果展开]. Equally compelling is [核心论点 2], as illustrated by [具体案例], demonstrating substantial net benefits." },
+            { tag: "Conclusion", text: "In summary, while [次要方] should not be ignored, the long-term [净收益/总体危害] of [趋势] is decisively greater. With sensible safeguards in place, societies can maximise its upside." }
+          ],
+          samplePrompt: "More people are choosing to work remotely from home rather than commuting to offices. Do the advantages of this trend outweigh the disadvantages?",
+          sample: [
+            { tag: "Intro", text: "Driven by cloud collaboration tools, remote working has evolved from a rare perk into a mainstream employment arrangement. Although working from home can blur personal boundaries and weaken informal teamwork, I believe its advantages decisively outweigh its drawbacks for both employees and cities." },
+            { tag: "Body 1", text: "Admittedly, home-based work entails genuine organisational and psychological limitations. Without casual face-to-face exchanges, mentoring junior staff becomes harder and spontaneous brainstorming may suffer. For individuals living in cramped apartments, prolonged isolation and an inability to disconnect from work emails can also elevate stress. Yet many firms are already mitigating these issues by adopting hybrid schedules and clear after-hours communication norms." },
+            { tag: "Body 2", text: "Nevertheless, these manageable drawbacks pale in comparison with the structural gains of remote work. Eliminating daily commutes saves workers hours each week, thereby supporting healthier work-life integration and lowering personal transport expenses. On a broader scale, fewer peak-hour commuters ease traffic congestion, cut urban carbon emissions, and enable companies to recruit skilled talent from smaller, more affordable towns—revitalising regional economies previously drained by megacities." },
+            { tag: "Conclusion", text: "In summary, while fully remote setups require thoughtful management to preserve team cohesion, their time savings, environmental relief, and geographic flexibility deliver clear net benefits over traditional office-only models." }
           ]
         },
         "problem-solution": {
@@ -2047,9 +2286,22 @@
           tip: "7.5 破局法：原因与对策“精准配对”！每一个对策都明确：谁来做（主体）+ 具体机制（税收/补贴/基建/监管）+ 预期如何解决前述痛点。",
           steps: [
             { title: "Paragraph 1 · Introduction (35–45词)", desc: "改写社会问题 + 高度概括核心成因与解决方向。", tip: "不要只写 'There are many causes and solutions'，直接写出具体关键词！" },
-            { title: "Paragraph 2 · Body 1 核心成因 (95–105词)", desc: "拆解 2 个相互关联的深层原因（如经济激励 + 制度/技术缺口）。", tip: "用因果链把现象推到底层机制，避免停留在表面描述。" },
+            { title: "Paragraph 2 · Body 1 核心成因 / 衍生问题 (95–105词)", desc: "拆解 2 个相互关联的深层原因（如经济激励 + 制度/技术缺口）。", tip: "用因果链把现象推到底层机制，避免停留在表面描述。" },
             { title: "Paragraph 3 · Body 2 针对性对策 (100–110词)", desc: "提出 2 项具体可执行的措施，分别精准回应 Body 1 的两个根源。", tip: "加入资金来源或执行机制（如用税收反哺补贴），立刻拉开差距。" },
             { title: "Paragraph 4 · Conclusion (35–45词)", desc: "总结成因本质 + 强调多方协同落地。", tip: "简洁有力，不再新增方案。" }
+          ],
+          template: [
+            { tag: "Intro", text: "Across many regions, [改写核心社会问题] has escalated into an acute challenge. This predicament stems primarily from [成因 1] and [成因 2], yet it can be effectively mitigated through [对策方向 1] and [对策方向 2]." },
+            { tag: "Body 1", text: "Two interrelated drivers explain why [问题] has intensified. First, [成因 1 展开：经济/技术机制], which directly fuels [现象]. Compounding this issue is [成因 2：制度/习惯缺口], leaving [受影响群体] with few viable alternatives." },
+            { tag: "Body 2", text: "Tackling this challenge requires targeted interventions that address these root causes directly. On the policy front, authorities should [具体对策 1：税收/法规/基建], thereby [预期效果]. Simultaneously, [企业/学校/社区] can [具体对策 2：补贴/教育/透明标准], reinforcing long-term behavioural change." },
+            { tag: "Conclusion", text: "In conclusion, [问题] is the predictable result of [概括成因]. By pairing decisive regulatory action with [配套举措], governments and communities can steadily reverse this damaging trend." }
+          ],
+          samplePrompt: "Childhood obesity is rising rapidly in many countries. What are the main causes of this problem, and what measures can be taken to tackle it?",
+          sample: [
+            { tag: "Intro", text: "Across both developed and emerging economies, childhood obesity has escalated into a pressing public health challenge. This trend stems primarily from the ubiquity of ultra-processed foods alongside increasingly sedentary routines, yet coordinated fiscal regulations and school-based interventions can effectively reverse it." },
+            { tag: "Body 1", text: "Two structural shifts in modern family life explain why excess weight among minors has surged. First, aggressive digital marketing and low retail prices have made sugary snacks and fast food far more accessible than fresh produce, particularly for time-pressed working parents. Compounding this dietary shift is a marked decline in daily physical activity: screen-based entertainment has largely displaced outdoor play, while car-centric urban streets discourage children from walking or cycling to school." },
+            { tag: "Body 2", text: "Addressing childhood obesity requires practical policies aimed directly at both nutrition and movement. On the regulatory front, governments should introduce tiered sugar levies on sweetened beverages and curb junk-food advertising aimed at minors, channelling the resulting tax revenue into subsidised fresh school lunches. Simultaneously, schools and municipalities must protect daily physical education hours and construct safe cycling paths around residential districts, making active travel a realistic norm rather than a safety risk." },
+            { tag: "Conclusion", text: "In conclusion, rising childhood obesity reflects an environment saturated with calorie-dense food and screen-bound habits. By combining targeted food regulations with healthier school meals and active urban design, societies can safeguard the long-term well-being of younger generations." }
           ]
         },
         "two-part": {
@@ -2062,6 +2314,19 @@
             { title: "Paragraph 2 · Body 1 回答第一问 (95–105词)", desc: "围绕第一个问题展开 2 个逻辑清晰的要点，辅以实例。", tip: "首句紧扣第一问关键词。" },
             { title: "Paragraph 3 · Body 2 回答第二问 (95–105词)", desc: "明确回应第二问（如 positive/negative 判断），展开正反权衡与核心论据。", tip: "同样保持充分的解释深度，不可头重脚轻。" },
             { title: "Paragraph 4 · Conclusion (35–45词)", desc: "合拢两问答案，给出清晰收束。", tip: "重申核心因果与价值判断。" }
+          ],
+          template: [
+            { tag: "Intro", text: "In recent years, [改写现象]. This trend is largely driven by [回答第 1 问核心], and despite [轻微让步], I view it as a predominantly positive / negative development [回答第 2 问核心]." },
+            { tag: "Body 1", text: "Several practical and psychological factors explain why [紧扣第 1 问]. Chief among them is [要点 1 + 详细机制]. At the same time, [要点 2 + 具体表现], reinforcing this widespread shift." },
+            { tag: "Body 2", text: "Although [现象] brings certain [轻微反面效应], its overall impact is largely [positive/negative，紧扣第 2 问]. On the one hand, [核心论证 1]. Beyond this, [核心论证 2], which carries lasting implications for [受影响群体/社会]." },
+            { tag: "Conclusion", text: "In conclusion, [现象] is primarily the product of [概括第 1 问答案]. Because its [核心利/弊] far outweighs [次要方], [重申第 2 问判断并简要收束]." }
+          ],
+          samplePrompt: "In many countries, people are choosing to have children later in life than previous generations did. Why is this happening, and is this a positive or negative development?",
+          sample: [
+            { tag: "Intro", text: "Across much of the developed and urbanising world, delaying parenthood into one's thirties has become increasingly common. This demographic shift is driven primarily by prolonged education and rising living costs, and despite placing strain on national birth rates, I regard it as a largely positive development for family stability." },
+            { tag: "Body 1", text: "Economic realities and evolving career norms lie at the heart of delayed childbearing. Today, both men and women spend longer pursuing university degrees and establishing early-career footing before feeling secure enough to start a family. At the same time, prohibitively expensive urban housing and steep childcare fees compel many couples to postpone parenthood until they accumulate sufficient savings, rather than risking financial hardship in their early twenties." },
+            { tag: "Body 2", text: "Although later parenthood can lower overall fertility rates and intensify demographic ageing, its net impact on individual families is predominantly positive. Older parents generally possess greater emotional maturity, clearer life priorities, and stronger financial resilience, creating a more stable environment conducive to children's cognitive and social growth. Moreover, waiting allows women to advance into leadership roles without abruptly forfeiting their careers, promoting wider gender equality in the workplace." },
+            { tag: "Conclusion", text: "In conclusion, starting families later is a rational response to higher educational aspirations and modern economic pressures. While governments should expand affordable childcare to support those who wish to have children earlier, more mature and financially prepared parenthood represents a constructive societal shift." }
           ]
         }
       },
@@ -2076,10 +2341,23 @@
             { title: "Paragraph 2 · Overview (35–45词)", desc: "Overall 开头，提炼 2–3 条最显著宏观特征（总方向、最高/最低、最大变化或排名逆转），不放具体数字！", tip: "这是 TA 上 7 的生死段，务必独立成段。" },
             { title: "Paragraph 3 · Body 1 分组细节 A (55–65词)", desc: "描写领先组或同类趋势组，给出起止点与显著拐点数据。", tip: "把趋势动词与程度副词搭配使用（accelerated sharply, more than quintupled）。" },
             { title: "Paragraph 4 · Body 2 分组细节 B 与对比 (55–65词)", desc: "描写对比组，突出交叉反超（overtook）与最终倍数差（roughly half of...）。", tip: "永远记得做横向比较，不要孤立写数字。" }
+          ],
+          template: [
+            { tag: "Intro", text: "The line graph tracks changes in [改写指标，如 the proportion of...] across [数量与类别] over a [X]-year period from [起始年] to [结束年]." },
+            { tag: "Overview", text: "Overall, [宏观趋势 1：如 all categories exhibited upward trajectories / A and B rose while C declined]. Notably, [最高项] maintained a commanding lead throughout, whereas [反转项/增速最快项] experienced the most pronounced shift." },
+            { tag: "Body 1", text: "Beginning at [起点数据] in [起始年], [类别 A] climbed steadily to [拐点数据] by [中年] before accelerating sharply to finish at [终点数据]—more than [倍数] its initial level. [类别 B] followed a broadly parallel path at a lower level, rising from [起点] to [终点]." },
+            { tag: "Body 2", text: "By contrast, [类别 C] started from a modest base of [起点] and edged up slowly until [拐点年], after which it surged, overtaking [类别 D] in [交点年] ([数据1] versus [数据2]). Meanwhile, [类别 D] registered comparatively sluggish growth / declined steadily to conclude at [终点]." }
+          ],
+          samplePrompt: "Line graph: Percentage of electricity from renewable sources in Denmark, Germany, UK, and Japan (2000–2025).",
+          sample: [
+            { tag: "Intro", text: "The line graph illustrates the proportion of total electricity derived from renewable energy across four nations—Denmark, Germany, the United Kingdom, and Japan—over a 25-year period from 2000 to 2025." },
+            { tag: "Overview", text: "Overall, all four countries recorded upward trajectories in green electricity generation, though the pace of transition varied markedly. Denmark consistently generated the highest share throughout the period, whereas Japan exhibited the slowest expansion and fell to last place after starting second highest." },
+            { tag: "Body 1", text: "Beginning at 16% in 2000, Denmark maintained a commanding lead, climbing steadily to 32% in 2010 before accelerating sharply to 78% by 2020 and reaching 84% in 2025—a figure that more than quintupled over the quarter-century. Germany followed a broadly parallel upward path at a lower level, rising from just 7% in 2000 to 17% in 2010 and expanding threefold thereafter to finish at 58%." },
+            { tag: "Body 2", text: "By contrast, the UK started from a modest base of merely 3% and edged up slowly to 8% by 2010, after which it experienced a pronounced surge, overtaking Japan by 2015 (25% versus 15%) and culminating at 52% in 2025. Meanwhile, Japan registered comparatively sluggish growth, inching up from 10% to 12% during the first decade and concluding at 26%, roughly half the UK's final share." }
           ]
         },
         bar: {
-          name: "Bar Chart 柱状图（静态/动态对比）",
+          name: "Bar Chart 柱状图（静态/动态）",
           ratio: "建议 165–190 词 · 4 段式",
           trap: "6.5 常见坑：静态柱状图误用 rose / grew / increased 等时间变化词！",
           tip: "7.5 破局法：静态图紧盯‘高低排序、差距倍数、正负相关性’；动态柱状图则与折线图类似，兼顾时间趋势与横向排名。",
@@ -2088,6 +2366,69 @@
             { title: "Paragraph 2 · Overview (35–45词)", desc: "概括最核心的对比格局与最高/最低项，不写数字。", tip: "寻找反向关系（inverse relationship）或主导项（dominant choice）。" },
             { title: "Paragraph 3 · Body 1 核心类别对比 (55–65词)", desc: "挑选占比最大或反差最强的两类做深入数据对照。", tip: "善用 accounted for, stood at, compared with, versus。" },
             { title: "Paragraph 4 · Body 2 其余类别与极值 (50–60词)", desc: "汇总剩余类别，使用倍数表达（three times as common as）收束细节。", tip: "确保没有遗漏任何主要分组。" }
+          ],
+          template: [
+            { tag: "Intro", text: "The bar chart compares [改写比较对象与指标] across [分组维度，如 three age brackets / five countries] in [年份], broken down into [具体类别]." },
+            { tag: "Overview", text: "Overall, [核心对比规律，如 preferences shifted markedly with age / Country A led in most categories]. While [主导项 A] dominated among [群体 1], [主导项 B] was far more prevalent among [群体 2]; across all groups, [最小项] remained a minor option." },
+            { tag: "Body 1", text: "Looking first at [核心大类 A], [类别 1] and [类别 2] displayed opposing patterns. Nearly [分数/比例] of [群体 1] ([数据]) opted for [类别 1], compared with merely [数据] for [类别 2]. By contrast, in [群体 2], [类别 2] overtook [类别 1] ([数据] versus [数据])." },
+            { tag: "Body 2", text: "Turning to [其余类别 B], [类别 3] showed a steep gap across groups. At [数据], it was roughly [倍数] as high in [最高组] as in [最低组] ([数据]), with [中间组] sitting in between at [数据]. Meanwhile, [类别 4] varied narrowly between [最小] and [最大]." }
+          ],
+          samplePrompt: "Bar chart: Percentage of commuters using four modes of transport across three age groups in a European city in 2024.",
+          sample: [
+            { tag: "Intro", text: "The bar chart compares how commuters across three age brackets travelled to work in a European city in 2024, broken down into four transport modes." },
+            { tag: "Overview", text: "Overall, commuting preferences shifted noticeably with age: private car reliance was substantially higher among older workers, whereas younger adults leaned heavily toward public transit and cycling. Across all brackets, walking remained a relatively minor option." },
+            { tag: "Body 1", text: "Looking first at motorised travel, public transport and private cars displayed opposing patterns. Nearly half of commuters aged 18–30 (48%) used public transit, making it by far the dominant choice for this group, while only 14% drove. By contrast, car dependency climbed sharply among older cohorts, overtaking public transit in the 31–50 bracket (44% versus 32%) and accounting for over half of all journeys among those aged 51 and over (54%, compared with 26% for transit)." },
+            { tag: "Body 2", text: "Among active modes of transport, cycling showed a steep inverse relationship with age. At 24%, riding a bicycle was three times as common in the youngest demographic as in the 51+ group (8%), with middle-aged commuters sitting in between at 15%. Walking, meanwhile, fluctuated narrowly between 9% among 31–50-year-olds and 14% among younger workers." }
+          ]
+        },
+        pie: {
+          name: "Pie Chart 饼图（占比结构）",
+          ratio: "建议 165–185 词 · 4 段式",
+          trap: "6.5 常见坑：机械报出每个扇区百分比（'A was 35%, B was 25%, C was 20%...'），忽略合并大类、分数转换与前后两张饼图的结构位移！",
+          tip: "7.5 破局法：把百分比灵活转成 **over a third / nearly a quarter / just under half / combined share**；若是双年份饼图，主体段按“扩张的板块 vs 收缩或稳定的板块”分组！",
+          steps: [
+            { title: "Paragraph 1 · Paraphrase (25词)", desc: "说明饼图展示的分配结构（illustrate the breakdown of... into [N] categories）。", tip: "用 proportion / share / breakdown 替换 percentage。" },
+            { title: "Paragraph 2 · Overview (35–40词)", desc: "点出始终占最大头和最小头的扇区；若有两个年份，说明最大扩张项与最大收缩项（不写数字）。", tip: "合并同类大扇区（together accounted for over two-thirds）极加分。" },
+            { title: "Paragraph 3 · Body 1 主导与上升板块 (55–65词)", desc: "描写占比最高或增幅最明显的扇区，附精准百分比与倍数/差值比较。", tip: "交替使用 accounted for, constituted, comprised。" },
+            { title: "Paragraph 4 · Body 2 萎缩与小占比板块 (50–60词)", desc: "描写占比下降或次要扇区，将几个小扇区整合对比收尾。", tip: "避免把 3% 和 5% 各写一整句流水账。" }
+          ],
+          template: [
+            { tag: "Intro", text: "The two pie charts compare the breakdown of [指标，如 household expenditure / energy consumption] across [数量] categories in [国家/地区] in [年份 1] and [年份 2]." },
+            { tag: "Overview", text: "Overall, [最大板块] remained the single largest component in both years, although its relative share [expanded/shrank]. The most striking structural shift was the sharp rise in [上升最大项] alongside a notable contraction in [下降最大项]." },
+            { tag: "Body 1", text: "In [年份 1], [主导项 A] constituted the lion's share at [数据 1] (roughly [分数]), followed by [次大项 B] at [数据 2]; together, these two categories accounted for [合计占比] of the total. By [年份 2], [项 A] had [risen/fallen] to [新数据], while [项 C] more than doubled from [旧] to [新]." },
+            { tag: "Body 2", text: "Conversely, the proportion devoted to [收缩项 D] fell markedly from [旧数据] to just [新数据]. Meanwhile, smaller segments—namely [小项 E] and [小项 F]—collectively comprised under [合计%], showing only marginal change over the period." }
+          ],
+          samplePrompt: "Pie charts: Breakdown of average household expenditure in a European country in 1990 and 2020 (Housing, Food, Transport, Leisure, Healthcare, Other).",
+          sample: [
+            { tag: "Intro", text: "The two pie charts compare how average households in a European nation allocated their annual spending across six categories in 1990 and 2020." },
+            { tag: "Overview", text: "Overall, housing and food consistently absorbed the bulk of household budgets in both years, though their relative dominance shifted noticeably. While the shares devoted to housing and healthcare expanded markedly, spending on food contracted sharply, and other minor categories saw comparatively modest change." },
+            { tag: "Body 1", text: "In 1990, food represented the single largest expense at 31% (nearly a third of all spending), closely followed by housing at 26%. Over the next three decades, however, these two categories reversed positions: housing climbed sharply to account for 38% of household budgets by 2020, whereas food's proportion nearly halved to 17%. Healthcare also experienced a pronounced increase, doubling from 6% to 12%." },
+            { tag: "Body 2", text: "By contrast, transport and leisure showed far smaller adjustments. Transport edged down slightly from 16% to 14%, while leisure grew modestly from 11% to 13%, overtaking healthcare only narrowly in 2020. Miscellaneous items remained the smallest segment throughout, declining from 10% in 1990 to just 6% thirty years later." }
+          ]
+        },
+        table: {
+          name: "Table 表格题（多维数据）",
+          ratio: "建议 165–190 词 · 4 段式",
+          trap: "6.5 常见坑：被表格里二三十个数字淹没，逐行逐列全写一遍，既超时又缺乏筛选与重点（Selecting main features 失分）！",
+          tip: "7.5 破局法：学会“做减法 + 抓极值”！先看每列的最大/最小值和合计数，再按**高值国家组 vs 低值国家组**或**指标维度分组**，精选最具代表性的 8–12 个关键数据做对比。",
+          steps: [
+            { title: "Paragraph 1 · Paraphrase (25词)", desc: "概括表格涵盖的对象、维度指标、单位与时间。", tip: "注意单位（in millions / USD / %），改写时务必准确保留。" },
+            { title: "Paragraph 2 · Overview (35–45词)", desc: "提炼全局最突出的高低极值与正/负相关性（如规模最大未必效率最高），不放具体数字。", tip: "表格题 Overview 找到两个指标间的反差最容易拿 TA 8.0！" },
+            { title: "Paragraph 3 · Body 1 领先组 / 维度 A (55–65词)", desc: "聚焦数据最高的前 2–3 个主体或第一组相关指标，辅以差值/倍数比较。", tip: "使用 respectively 优雅压缩多组并列数据（但整篇最多用 1–2 次）。" },
+            { title: "Paragraph 4 · Body 2 落后组 / 维度 B (55–65词)", desc: "对比垫底主体或另一维度指标，呼应 Overview 中的反差或异常值。", tip: "善用 whereas / by comparison / in stark contrast。" }
+          ],
+          template: [
+            { tag: "Intro", text: "The table presents data on [指标 1], [指标 2], and [指标 3] across [数量] [国家/城市/行业] in [年份 / 时间段]." },
+            { tag: "Overview", text: "Overall, [主体 A] stood out with the highest figures for [指标 1], whereas [主体 B] recorded the lowest across most measures. Interestingly, [揭示两个指标之间的相关性或反差，如 larger networks did not necessarily correspond to higher passenger volumes]." },
+            { tag: "Body 1", text: "Focusing first on [维度 A / 领先组], [主体 A] topped the table at [数据], outstripping second-placed [主体 C] ([数据]) by a wide margin. By comparison, [主体 D] and [主体 E] posted far more modest figures of [数据 1] and [数据 2], respectively." },
+            { tag: "Body 2", text: "A different pattern emerged in terms of [维度 B]. Here, [主体 F] led all counterparts at [数据], nearly [倍数] the figure recorded by [主体 A] ([数据]). At the bottom of the scale, [主体 B] trailed significantly across both metrics, standing at just [数据 1] and [数据 2]." }
+          ],
+          samplePrompt: "Table: Underground railway systems in six cities — Date opened, Route length (km), and Annual passengers (millions).",
+          sample: [
+            { tag: "Intro", text: "The table compares six major metropolitan underground railway systems in terms of their opening year, total route length in kilometres, and annual passenger volume." },
+            { tag: "Overview", text: "Overall, the three oldest networks—London, Paris, and Tokyo—are markedly longer and carry far more passengers than the newer systems. Notably, however, route length did not directly dictate ridership: Tokyo moved the highest number of commuters despite operating a much shorter network than London." },
+            { tag: "Body 1", text: "Opened in 1863, London's underground is both the oldest and the most extensive system, spanning 394 km—roughly double the length of Paris (199 km, opened in 1900) and Tokyo (155 km, 1927). In terms of passenger numbers, however, Tokyo topped the table at 1,927 million journeys annually, followed by Paris at 1,191 million, whereas London carried considerably fewer at 775 million." },
+            { tag: "Body 2", text: "By contrast, the three networks launched after 1970 operate on a substantially smaller scale. Washington DC, opened in 1976, covers 126 km and serves 144 million riders per year. Meanwhile, Kyoto (1981) and Los Angeles (2001) possess the shortest routes at just 11 km and 28 km, respectively, with annual ridership trailing far behind at 45 million and 50 million." }
           ]
         },
         process: {
@@ -2100,6 +2441,19 @@
             { title: "Paragraph 2 · Overview (35–40词)", desc: "说明总步数、是否闭环以及可归纳成的 2–3 个大阶段。", tip: "切忌只写 'There are 8 steps'，要总结阶段特征。" },
             { title: "Paragraph 3 · Body 1 前半阶段 (55–60词)", desc: "清晰串联前半流程，融合时间从句（Once cleaned... before being...）。", tip: "注意每个工序的物理/化学动作动词。" },
             { title: "Paragraph 4 · Body 2 后半阶段 (55–60词)", desc: "交代核心加工、质检、产出及（如有）重新进入循环。", tip: "全篇保持一般现在时被动语态为主。" }
+          ],
+          template: [
+            { tag: "Intro", text: "The diagram outlines the sequential stages through which [原材料/原料] is [processed/manufactured/recycled] into [最终产品]." },
+            { tag: "Overview", text: "Overall, this is a [linear/cyclical], [N]-stage process comprising two main phases: initial [前期阶段，如 collection and preparation], followed by [后期阶段，如 thermal processing and packaging]." },
+            { tag: "Body 1", text: "The process begins when [原料] is [第一步被动动作]. Upon arrival at [设施], it is subjected to [第二步处理] in order to [目的]. Once [过去分词], the material is [第三步动作] before being [第四步动作] into [中间产物]." },
+            { tag: "Body 2", text: "In the subsequent manufacturing phase, [中间产物] enters [核心设备，如 a furnace/chamber], where it [发生的变化]. Following this, the newly formed [产品] undergoes [冷却/质检工序]. Finally, approved items are dispatched to [终端/市场], completing the [linear/recycling] cycle." }
+          ],
+          samplePrompt: "Process diagram: Closed-loop recycling of used glass bottles into new retail bottles (8 stages).",
+          sample: [
+            { tag: "Intro", text: "The diagram outlines the sequential stages through which discarded glass bottles are collected, reprocessed, and turned into new containers for retail use." },
+            { tag: "Overview", text: "Overall, this is an eight-stage, closed-loop cyclical process comprising two main phases: initial preparation and sorting of used glass, followed by high-temperature remoulding and redistribution." },
+            { tag: "Body 1", text: "The cycle begins when used bottles are deposited at local collection banks and transported by truck to a processing facility. Upon arrival, the containers are subjected to high-pressure washing to remove labels and surface impurities. Once thoroughly cleaned, they are segregated according to colour—specifically clear, green, and brown—before being mechanically pulverised into fine cullet." },
+            { tag: "Body 2", text: "In the manufacturing phase, the crushed glass enters a furnace heated to 1,500°C, where it melts into liquid form. This molten glass is blown into moulds to shape new bottles. Subsequently, the newly formed vessels pass through a controlled cooling chamber, known as annealing, and undergo quality inspection. Finally, approved bottles are dispatched to bottling plants, refilled, and returned to retail shelves, ready to re-enter the recycling loop after consumer use." }
           ]
         },
         map: {
@@ -2112,6 +2466,44 @@
             { title: "Paragraph 2 · Overview (35–45词)", desc: "总结总体开发方向（更现代化/商业化/绿化减少或增加）以及最大变动/不变项。", tip: "不要在 Overview 里列具体建筑位置。" },
             { title: "Paragraph 3 · Body 1 区域 A（如路北/西侧）(55–65词)", desc: "按顺时针或自西向东描写该区域的拆除、新建与改造。", tip: "活用 demolished, replaced by, gave way to, constructed in place of。" },
             { title: "Paragraph 4 · Body 2 区域 B（如路南/东侧）(55–65词)", desc: "描写另一半区域及道路/水域变化，点出保留未动的地标（remained intact）。", tip: "方位精准：in the northwest corner, immediately east of, bisecting。" }
+          ],
+          template: [
+            { tag: "Intro", text: "The two maps illustrate the major physical changes that have taken place [或 took place / are planned] in [地点名称] between [时间 1] and [时间 2]." },
+            { tag: "Overview", text: "Overall, the area has undergone a comprehensive transformation from [原功能，如 a rural village / an industrial port] into [新功能，如 a modern residential / leisure zone], with [最大改动，如 most green space / cargo facilities replaced], while only [未变地标] remained intact." },
+            { tag: "Body 1", text: "North [或 West] of the central [道路/河流], [原有区域特征] has been entirely redeveloped. In the northwest corner, the former [旧建筑 1] has been demolished to make way for [新建筑 1]. Immediately to the east, what was once [旧区域 2] gave way to [新设施 2]." },
+            { tag: "Body 2", text: "Equally pronounced alterations are evident along the southern [或 eastern] side. The original [旧建筑 3] has been converted into / repurposed as [新设施 3], while the main road bisecting the district has been [expanded / pedestrianised]. Finally, a newly built [新增设施] now extends into [方位/水域]." }
+          ],
+          samplePrompt: "Maps: Redevelopment of a coastal harbour district between 2005 and the present day.",
+          sample: [
+            { tag: "Intro", text: "The two maps illustrate the major physical changes that have taken place in a coastal harbour district between 2005 and the present day." },
+            { tag: "Overview", text: "Overall, the area has undergone a comprehensive transformation from a working industrial port into a pedestrian-friendly leisure and tourism zone, with all original commercial cargo facilities removed." },
+            { tag: "Body 1", text: "North of the central thoroughfare, industrial infrastructure has been entirely replaced by hospitality and green space. In the northwest corner, the former warehouses have been demolished to make way for a boutique hotel. Immediately to the east, what was once an open cargo yard gave way to a landscaped public park. Meanwhile, the main coastal road bisecting the district has been pedestrianised and redeveloped into a waterfront promenade." },
+            { tag: "Body 2", text: "Equally pronounced alterations are evident along the southern waterfront. The traditional fish market in the southwest has been converted into cafes and retail shops, while the old industrial pier in the southeast has been repurposed as a maritime museum. Finally, the harbour water itself now functions as a yacht marina, featuring a newly built ferry jetty extending southward into the water." }
+          ]
+        },
+        mixed: {
+          name: "Mixed Charts 混合图表",
+          ratio: "建议 175–200 词 · 4 段式",
+          trap: "6.5 常见坑：1) 忘记在 Overview 同时概括两张图；2) 两张图之间毫无联系，或者写太长超过 240 词浪费时间。",
+          tip: "7.5 破局法：最清晰省时的结构是 **Body 1 写图一，Body 2 写图二**，并在 Overview 和段间过渡中点出两张图的逻辑关联（如总量趋势 vs 内部结构/原因构成）！",
+          steps: [
+            { title: "Paragraph 1 · Paraphrase (30词)", desc: "用一句话并列改写两张图各自的内容（The bar chart tracks..., while the pie chart breaks down...）。", tip: "切忌把两张图拆成两段开头。" },
+            { title: "Paragraph 2 · Overview (40–45词)", desc: "用一句话或两句话分别提炼图一和图二最核心的宏观特征，若存在因果/结构联系顺势点破。", tip: "确保两张图都在 Overview 被覆盖，否则 TA 封顶 6.0！" },
+            { title: "Paragraph 3 · Body 1 图一关键数据 (55–65词)", desc: "精选图一的起止点、极值与核心对比，不纠缠无关小数。", tip: "控制篇幅，给图二留足空间。" },
+            { title: "Paragraph 4 · Body 2 图二关键数据与关联 (55–65词)", desc: "用 Turning to the second chart 过渡，报告图二核心占比或明细，并呼应图一背景。", tip: "注意两张图的单位差异（如总数 vs 百分比）。" }
+          ],
+          template: [
+            { tag: "Intro", text: "The [图表 1，如 line graph] illustrates [图 1 内容与时间], while the [图表 2，如 pie chart / table] breaks down [图 2 内容与维度]." },
+            { tag: "Overview", text: "Overall, [图 1 宏观趋势]. Regarding [图 2 维度], [图 2 最大项] accounted for the largest share, whereas [最小项] represented only a tiny fraction." },
+            { tag: "Body 1", text: "Focusing first on the [图表 1], [类别 A] rose / fell markedly from [起点] to [终点], reaching a peak of [峰值] in [年份]. By comparison, [类别 B] remained comparatively [stable/lower] throughout, standing at [数据]." },
+            { tag: "Body 2", text: "Turning to the [图表 2], [最大项 1] constituted the dominant factor at [数据 1], followed by [次大项 2] at [数据 2]. Together, these two accounted for over [合计占比], while [其余项] collectively comprised less than [剩余%]." }
+          ],
+          samplePrompt: "Mixed charts: A line graph showing total international tourist arrivals to a country (2000–2020) and a pie chart showing visitors' main purpose of travel in 2020.",
+          sample: [
+            { tag: "Intro", text: "The line graph tracks total international tourist arrivals to a country between 2000 and 2020, while the pie chart breaks down the primary reasons for visiting in 2020." },
+            { tag: "Overview", text: "Overall, overseas visitor numbers grew substantially over the two-decade period despite a brief dip midway through. In 2020, leisure travel dominated inbound tourism, whereas education and medical trips represented only minor shares." },
+            { tag: "Body 1", text: "Looking first at annual arrivals, tourist volume stood at 12 million in 2000 and climbed steadily to 21 million by 2008. Following a modest contraction to 18 million in 2010, growth accelerated sharply over the subsequent decade, with arrivals nearly doubling to reach a peak of 35 million by 2020—almost triple the initial 2000 figure." },
+            { tag: "Body 2", text: "Turning to travel purposes in 2020, holidaymakers accounted for the lion's share at 56%, followed by visitors seeing friends and relatives at 21%. Business travellers comprised a further 15% of arrivals, whereas education (5%) and medical or other trips (3%) together constituted fewer than one in ten visits." }
           ]
         }
       }
@@ -2133,147 +2525,546 @@
       { cat: "因果与对策", en: "Equally compelling is the argument that [reason 2], which helps explain why [phenomenon].", zh: "表语前置倒装（Equally compelling is...），轻松拉高 GRA 分数" }
     ];
 
-    /* ---------------- BAND 6.5 -> 7.5 LEXICON UPGRADES (WITH USAGE GUIDES) ---------------- */
+    /* ---------------- BAND 6.0 -> 6.5 -> 7.5 TIERED LEXICON CORPUS (48 ENTRIES) ---------------- */
     const LEXICON_UPGRADES = [
+      // ====== 1. 核心动词 · 因果与变化 (10) ======
       {
-        cat: "高频动词",
-        old: "solve (a problem)",
-        better: "mitigate / alleviate / tackle / rectify",
+        cat: "核心动词 · 因果与变化",
+        b60: "solve (a problem)",
+        b65: "address / deal with / ease",
+        b75: "mitigate / alleviate / tackle / rectify",
         zh: "缓解 / 解决 / 纠正",
         pattern: "mitigate / alleviate + 负面影响/风险/负担；tackle + 棘手问题；rectify + 缺陷/失衡",
-        nuance: "mitigate 强调减轻危害程度（不等于彻底消除）；alleviate 多指缓解痛苦/贫困/拥堵；tackle 侧重着手应对复杂难题；rectify 强调纠正制度错误或失衡。",
+        nuance: "6.0 动辄 solve（彻底解决）显得绝对；6.5 用 address 更客观；7.5 用 mitigate（减轻危害）、alleviate（缓解压力）、rectify（纠正失衡）精准贴合语境。",
         pitfall: "❌ mitigate a problem（搭配偏弱） → ✅ mitigate the adverse impact of / tackle the root causes of",
         ex: "Targeted subsidies can help mitigate the financial burden on low-income households while governments tackle the underlying supply shortage."
       },
       {
-        cat: "高频动词",
-        old: "make worse",
-        better: "exacerbate / aggravate / compound",
+        cat: "核心动词 · 因果与变化",
+        b60: "make worse",
+        b65: "worsen / deepen / intensify",
+        b75: "exacerbate / aggravate / compound",
         zh: "加剧 / 使恶化 / 雪上加霜",
-        pattern: "主语（现象/政策） + exacerbate / compound + 负面名词（inequality, congestion, crisis）",
-        nuance: "exacerbate 是最地道学术词；compound 特别适合“在已有问题上叠加新问题（雪上加霜）”的语境，常用于被动分词 compounded by。",
+        pattern: "主语（现象/政策）+ exacerbate / compound + 负面名词（inequality, congestion, crisis）",
+        nuance: "worsen 偏基础及物/不及物；exacerbate 是最地道学术词；compound 专指“在已有问题上叠加新问题（雪上加霜）”，常用被动分词 compounded by。",
         pitfall: "❌ exacerbate the situation worse（语义重复！） → ✅ exacerbate the situation / further aggravate housing pressure",
         ex: "Unregulated urban sprawl tends to exacerbate traffic congestion, a problem further compounded by underfunded public transit."
       },
       {
-        cat: "高频动词",
-        old: "cause / lead to",
-        better: "trigger / precipitate / give rise to / foster",
-        zh: "引发 / 催生（注意褒贬！）",
+        cat: "核心动词 · 因果与变化",
+        b60: "cause / lead to",
+        b65: "result in / bring about / contribute to",
+        b75: "trigger / precipitate / give rise to / foster",
+        zh: "引发 / 导致 / 催生（区分褒贬）",
         pattern: "trigger / precipitate + 突发或负面后果；foster + 积极品质/环境（innovation, trust, cohesion）",
-        nuance: "foster 几乎只用于褒义（培养/促进）；precipitate 指“突然诱发严重后果（如危机、衰退）”；give rise to 中性正式，可接抽象名词。",
+        nuance: "6.5 用 contribute to（促成，体现非单一原因）很稳；7.5 注意褒贬：foster 只用于积极培养，precipitate 专指突然诱发危机或严重后果。",
         pitfall: "❌ foster unemployment / crime（褒贬误用！） → ✅ precipitate unemployment / foster social cohesion",
         ex: "Chronic underinvestment in transit can precipitate severe commuter bottlenecks, whereas green spaces foster community well-being."
       },
       {
-        cat: "高频动词",
-        old: "destroy / hurt",
-        better: "undermine / erode / impair / jeopardise",
+        cat: "核心动词 · 因果与变化",
+        b60: "affect / influence",
+        b65: "have an impact on / shape / alter",
+        b75: "exert a profound influence on / reshape / dictate",
+        zh: "影响 / 重塑 / 决定",
+        pattern: "exert a decisive/profound influence on + sth；reshape + 行业/习惯；dictate + 趋势/标准",
+        nuance: "shape / reshape 强调改变格局或结构；exert an influence on 是经典 7.5 动宾搭配；dictate 表示“在很大程度上主导/决定”。",
+        pitfall: "❌ affect on society（affect 是及物动词不加 on！） → ✅ affect society / exert an influence on society",
+        ex: "Multinational platforms now dictate consumer expectations and fundamentally reshape how local businesses compete."
+      },
+      {
+        cat: "核心动词 · 因果与变化",
+        b60: "destroy / hurt / do harm to",
+        b65: "damage / weaken / threaten",
+        b75: "undermine / erode / impair / jeopardise",
         zh: "削弱 / 侵蚀 / 损害 / 危及",
-        pattern: "erode + 信任/凝聚力/购买力；impair + 能力/健康/睡眠；jeopardise + 未来/安全/稳定",
-        nuance: "erode 带有“日积月累逐渐侵蚀”的画面感；undermine 侧重从根基上削弱；impair 精准搭配身体/认知功能；jeopardise 指将某事物置于风险中。",
-        pitfall: "❌ erode someone's health（不地道） → ✅ impair cognitive health / erode public trust",
+        pattern: "erode + 信任/凝聚力；impair + 健康/认知/睡眠；undermine + 根基/权威；jeopardise + 未来/安全",
+        nuance: "erode 带有“日积月累逐渐侵蚀”的画面感；impair 精准搭配身体或认知机能；jeopardise 表示把某事物置于危险境地。",
+        pitfall: "❌ erode someone's health（搭配不准） → ✅ impair cognitive health / erode public trust",
         ex: "Algorithmic echo chambers can gradually erode public trust in journalism, while excessive screen time may impair adolescents' sleep quality."
       },
       {
-        cat: "高频动词",
-        old: "encourage / push",
-        better: "incentivise / stimulate / galvanise / prompt",
+        cat: "核心动词 · 因果与变化",
+        b60: "encourage / push / make people",
+        b65: "motivate / promote / drive",
+        b75: "incentivise / stimulate / galvanise / prompt",
         zh: "激励 / 刺激 / 促使",
-        pattern: "incentivise + 某人/企业 + to do sth；stimulate + 经济/需求/创新；prompt + 某人/政府 + to do sth",
-        nuance: "incentivise 尤其指通过经济利益或政策优惠激励；stimulate 多接经济或创新名词；prompt 指“客观事件促使某人采取行动”。",
+        pattern: "incentivise + 某人/企业 + to do sth；stimulate + 经济/需求/创新；prompt + 主体 + to do sth",
+        nuance: "incentivise 侧重用经济利益或政策优惠激励；stimulate 多接经济/需求/创新；prompt 指客观事件促使某人采取行动。",
         pitfall: "❌ incentivise to adopt（漏了宾语！） → ✅ incentivise small firms to adopt cleaner technologies",
         ex: "Tax rebates effectively incentivise small firms to adopt cleaner technologies and stimulate wider green innovation."
       },
       {
-        cat: "高频动词",
-        old: "limit / control",
-        better: "curb / curtail / regulate / rein in",
-        zh: "遏制 / 削减 / 规范 / 控制",
-        pattern: "curb + 过度行为/排放/投机；curtail + 支出/权利/活动；rein in + 通胀/成本/权力",
-        nuance: "curb 精准用于遏制不良趋势；curtail 侧重“人为缩减规模或时长”；regulate 强调立法规范（而非一刀切禁止）。",
-        pitfall: "❌ curb the environment（宾语对象错误） → ✅ curb carbon emissions / curb speculative buying",
+        cat: "核心动词 · 因果与变化",
+        b60: "limit / stop / control",
+        b65: "restrict / reduce / prevent",
+        b75: "curb / curtail / deter / rein in",
+        zh: "遏制 / 削减 / 威慑 / 约束",
+        pattern: "curb + 排放/投机/消费；curtail + 支出/时长；deter sb from doing sth；rein in + 通胀/成本",
+        nuance: "curb 精准遏制不良趋势；curtail 侧重缩减规模或权利；deter 强调通过处罚或后果形成心理威慑。",
+        pitfall: "❌ curb the environment（宾语对象错误） → ✅ curb carbon emissions / deter reckless driving",
         ex: "Municipalities must curb speculative buying and rein in short-term rentals if urban housing is to remain affordable."
       },
       {
-        cat: "精准形容词",
-        old: "very important",
-        better: "pivotal / indispensable / paramount / instrumental",
+        cat: "核心动词 · 因果与变化",
+        b60: "increase / grow",
+        b65: "expand / rise steadily / boost",
+        b75: "escalate / proliferate / bolster / amplify",
+        zh: "激增 / 激化 / 扩散 / 强化",
+        pattern: "escalate（成本/冲突不断攀升）；proliferate（科技/设备迅速扩散，不及物）；bolster（提振信心/经济）",
+        nuance: "increase 太泛；escalate 常带担忧色彩（医疗费/冲突升级）；bolster 偏积极巩固（bolster resilience/growth）；amplify 表示放大某种效应。",
+        pitfall: "❌ proliferate smartphones（proliferate 不及物！） → ✅ smartphones have proliferated rapidly",
+        ex: "As healthcare costs continue to escalate in ageing societies, preventive programmes can bolster long-term fiscal sustainability."
+      },
+      {
+        cat: "核心动词 · 因果与变化",
+        b60: "decrease / drop / cut",
+        b65: "decline / shrink / lower",
+        b75: "diminish / dwindle / erode / slash",
+        zh: "减少 / 萎缩 / 消减 / 大幅削减",
+        pattern: "diminish + 价值/吸引力/影响力；dwindle（资源/人数逐渐枯竭，不及物）；slash + 预算/排放",
+        nuance: "diminish 既可及物也可不及物，极适合抽象概念（收益递减 diminishing returns）；dwindle 形容资源或支持率慢慢见底。",
+        pitfall: "❌ dwindle the budget（dwindle 多作不及物） → ✅ public funding has dwindled / slash emissions",
+        ex: "Without sustained subsidies, rural bus services will dwindle, diminishing mobility for elderly residents."
+      },
+      {
+        cat: "核心动词 · 因果与变化",
+        b60: "help / make it easy",
+        b65: "assist / enable / support",
+        b75: "facilitate / empower / streamline / pave the way for",
+        zh: "促进 / 赋能 / 简化流程 / 铺平道路",
+        pattern: "facilitate + 抽象过程（communication, transition, learning）；empower + 人群 + to do sth",
+        nuance: "facilitate 后面绝不接人，必须接“过程或活动”；要接人时用 empower / enable sb to do sth。",
+        pitfall: "❌ facilitate students to learn（语法错误！） → ✅ facilitate personalised learning / empower students to learn",
+        ex: "High-speed broadband facilitates remote collaboration and empowers rural entrepreneurs to reach global markets."
+      },
+
+      // ====== 2. 核心动词 · 观点与治理 (8) ======
+      {
+        cat: "核心动词 · 观点与治理",
+        b60: "think / say / believe",
+        b65: "argue / claim / maintain",
+        b75: "contend / assert / posit / subscribe to the view that",
+        zh: "主张 / 断言 / 认同……观点",
+        pattern: "proponents contend that...；critics assert that...；many economists posit that...",
+        nuance: "在双边讨论题中交替使用 contend / maintain / assert，既显学术客观又避免反复写 think/argue。",
+        pitfall: "❌ contend about something（多接 that 从句） → ✅ contend that automation creates new industries",
+        ex: "While critics contend that congestion charges penalise low-income drivers, urban planners maintain that they are vital for cleaner air."
+      },
+      {
+        cat: "核心动词 · 观点与治理",
+        b60: "support / agree with",
+        b65: "favour / back / endorse",
+        b75: "advocate / champion / lend weight to / align with",
+        zh: "倡导 / 力挺 / 为……提供支撑",
+        pattern: "advocate + n./V-ing（切勿加 for！）；champion + 改革/理念；evidence lends weight to + 论点",
+        nuance: "advocate 作动词时直接接宾语（advocate stricter laws），只有作名词时才用 an advocate for/of。",
+        pitfall: "❌ advocate for banning cars（动词多加了 for） → ✅ advocate banning single-use plastics / an advocate for reform",
+        ex: "Public health experts widely advocate restricting junk-food marketing aimed at children, a stance that aligns with clinical evidence."
+      },
+      {
+        cat: "核心动词 · 观点与治理",
+        b60: "disagree with / be against",
+        b65: "oppose / question / reject",
+        b75: "challenge the assumption that / refute / dismiss / push back against",
+        zh: "质疑假设 / 反驳 / 驳斥",
+        pattern: "challenge the notion/assumption that...；dismiss + 观点 + as shortsighted；refute + 论点",
+        nuance: "反驳段直接说 I disagree 太单薄；用 challenge the assumption that... 或 dismissing X overlooks... 瞬间拉升思辨感。",
+        pitfall: "❌ oppose against this policy（oppose 及物不加 against） → ✅ oppose this policy / push back against",
+        ex: "Recent employment data challenges the assumption that artificial intelligence will inevitably shrink the total job market."
+      },
+      {
+        cat: "核心动词 · 观点与治理",
+        b60: "use / adopt",
+        b65: "apply / utilise / rely on",
+        b75: "harness / leverage / deploy / capitalise on",
+        zh: "善用 / 撬动 / 部署 / 把握利用",
+        pattern: "harness + 科技/能源/潜力；deploy + 资金/工具/政策；capitalise on + 机遇",
+        nuance: "harness 原意“驾驭”，极适合驾驭 AI、可再生能源等强大力量；leverage 强调以小博大、借力放大优势。",
+        pitfall: "❌ harness a pen / harness a problem（杀鸡用牛刀或搭配错） → ✅ harness renewable energy / deploy digital tools",
+        ex: "Developing nations can harness mobile banking to extend financial services to previously unbanked communities."
+      },
+      {
+        cat: "核心动词 · 观点与治理",
+        b60: "spend money on / give money",
+        b65: "invest in / fund / subsidise",
+        b75: "allocate expenditure to / channel funds into / earmark resources for",
+        zh: "分配财政支出 / 定向投入资金",
+        pattern: "allocate + 预算/资源 + to [领域]；channel revenue from A into B；earmark funds for + 目标",
+        nuance: "政府预算类大作文核心动词！channel revenue from A into B（把A税收导入B民生）能构建极高分的闭环对策。",
+        pitfall: "❌ allocate money in education（介词错） → ✅ allocate public expenditure to primary education",
+        ex: "Governments should channel revenue from carbon taxes into subsidised public transit and green-job training."
+      },
+      {
+        cat: "核心动词 · 观点与治理",
+        b60: "get / obtain / have",
+        b65: "gain / achieve / access",
+        b75: "acquire / derive ... from / reap the benefits of / secure",
+        zh: "习得 / 汲取 / 收获红利 / 获得保障",
+        pattern: "acquire + 技能/语言/知识；derive value/satisfaction from...；reap the rewards/benefits of...",
+        nuance: "6.0 滥用 get；7.5 按宾语细分：技能用 acquire，价值/意义用 derive from，长期回报用 reap the benefits of。",
+        pitfall: "❌ acquire a good mood（不地道） → ✅ derive lasting fulfilment from meaningful work",
+        ex: "Students who participate in community projects often acquire practical teamwork skills and derive a stronger sense of civic duty."
+      },
+      {
+        cat: "核心动词 · 观点与治理",
+        b60: "protect / save / keep",
+        b65: "preserve / maintain / defend",
+        b75: "safeguard / conserve / uphold / sustain",
+        zh: "守护 / 节约保护 / 维护（原则）/ 维系",
+        pattern: "safeguard + 隐私/权益/遗产；conserve + 自然资源/能源；uphold + 公平/标准/传统",
+        nuance: "conserve 偏生态资源节约保护；safeguard 偏隐私、儿童安全、文化遗产免受侵害；uphold 专搭抽象原则/法律。",
+        pitfall: "❌ conserve human rights（搭配错位） → ✅ uphold human rights / conserve freshwater resources",
+        ex: "Strict data legislation is needed to safeguard consumer privacy while upholding fair competition across tech platforms."
+      },
+      {
+        cat: "核心动词 · 观点与治理",
+        b60: "show / prove / tell",
+        b65: "demonstrate / indicate / reveal",
+        b75: "underscore / illustrate / corroborate / highlight",
+        zh: "凸显 / 印证 / 揭示",
+        pattern: "research underscores the need for...；empirical evidence corroborates the claim that...",
+        nuance: "prove 语气过于绝对（科研很难 100% 证明）；用 indicate / underscore（强调凸显）/ corroborate（佐证）更符合学术严谨度。",
+        pitfall: "❌ prove completely that...（过度绝对化） → ✅ strongly indicate that / underscore the urgency of",
+        ex: "Longitudinal health surveys underscore the link between walkable neighbourhoods and lower obesity rates."
+      },
+
+      // ====== 3. 精准形容词 · 评价与程度 (10) ======
+      {
+        cat: "精准形容词 · 评价与程度",
+        b60: "very important",
+        b65: "crucial / essential / vital",
+        b75: "pivotal / indispensable / paramount / instrumental",
         zh: "至关重要的 / 不可或缺的",
-        pattern: "be instrumental in + V-ing / n.；play a pivotal role in...；be of paramount importance",
-        nuance: "instrumental 强调“起到促成作用”，必须作表语接 in；paramount 常作表语（Safety is paramount）或接 importance；indispensable 表示“缺了不行”。",
+        pattern: "be instrumental in + V-ing/n.；play a pivotal role in...；be of paramount importance",
+        nuance: "instrumental 强调“起到关键促成作用”，必须作表语接 in；paramount 强调“至高无上、首要”；indispensable 表示缺了不行。",
         pitfall: "❌ very pivotal / very indispensable（极限形容词不可加 very！） → ✅ genuinely pivotal / absolutely indispensable",
         ex: "Early childhood nutrition is instrumental in supporting long-term cognitive development and remains indispensable to educational equity."
       },
       {
-        cat: "精准形容词",
-        old: "bad / harmful",
-        better: "detrimental / adverse / counterproductive / pernicious",
+        cat: "精准形容词 · 评价与程度",
+        b60: "good / helpful / useful",
+        b65: "beneficial / positive / valuable",
+        b75: "constructive / advantageous / conducive to / rewarding",
+        zh: "建设性的 / 有利的 / 有助于……的",
+        pattern: "be conducive to + 名词/V-ing（如学习、健康、创新）；prove advantageous for + 群体",
+        nuance: "be conducive to（有利于营造某种环境/状态）是 7.5 黄金形容词短语；constructive 极适合形容讨论、批评或政策。",
+        pitfall: "❌ conducive for study（介词错！） → ✅ conducive to deep concentration and creative thinking",
+        ex: "Quiet green spaces in city centres are highly conducive to mental recovery and constructive social interaction."
+      },
+      {
+        cat: "精准形容词 · 评价与程度",
+        b60: "bad / harmful",
+        b65: "negative / damaging / undesirable",
+        b75: "detrimental / adverse / counterproductive / pernicious",
         zh: "有害的 / 不利的 / 适得其反的",
         pattern: "be detrimental to + sth；have an adverse impact on + sth；prove counterproductive in + V-ing",
-        nuance: "counterproductive 是 7.5+ 辩论神器，专指“初衷好但结果适得其反”；adverse 多作定语（adverse effects/conditions）；detrimental 常作表语接 to。",
+        nuance: "counterproductive 专指“出发点好但结果适得其反”，极适合反驳一刀切政策；adverse 多作前置定语（adverse effects）。",
         pitfall: "❌ detrimental for health（介词误用） → ✅ detrimental to public health",
-        ex: "Excessively punitive policies often prove counterproductive in reducing youth reoffending and can have an adverse impact on reintegration."
+        ex: "Excessively punitive policies often prove counterproductive in reducing youth reoffending and have an adverse impact on reintegration."
       },
       {
-        cat: "精准形容词",
-        old: "feasible / good idea",
-        better: "viable / pragmatic / sustainable / cost-effective",
-        zh: "可行的 / 务实的 / 高性价比的",
-        pattern: "a viable alternative to...；a pragmatic approach to + V-ing；financially sustainable / cost-effective",
-        nuance: "viable 强调方案在现实中能跑通；pragmatic 强调“务实、不空想”，极适合对策段或折中立场；cost-effective 强调投入产出比高。",
-        pitfall: "❌ pragmatic to do（通常不用于人称主语作表语） → ✅ a pragmatic compromise / a viable long-term alternative",
-        ex: "Expanding preventive screening offers a far more cost-effective and viable strategy than relying solely on emergency hospital care."
+        cat: "精准形容词 · 评价与程度",
+        b60: "big / serious / huge",
+        b65: "major / severe / substantial",
+        b75: "acute / profound / formidable / far-reaching",
+        zh: "严峻的 / 深远的 / 艰巨的",
+        pattern: "an acute shortage/crisis；far-reaching implications；a formidable obstacle；profound shift",
+        nuance: "acute 形容短缺/压力极其紧迫；far-reaching 专搭后果或影响（implications/consequences）；formidable 搭配挑战或障碍。",
+        pitfall: "❌ a profound shortage（搭配不准） → ✅ an acute housing shortage / profound societal implications",
+        ex: "Rapid demographic ageing poses a formidable fiscal challenge with far-reaching implications for pension systems."
       },
       {
-        cat: "精准形容词",
-        old: "common / everywhere",
-        better: "ubiquitous / pervasive / prevalent / widespread",
-        zh: "无处不在的 / 普遍存在的",
-        pattern: "become ubiquitous in + 场景；prevalent among + 人群；pervasive influence / culture",
-        nuance: "ubiquitous 偏科技产品/现象“随处可见”；prevalent 偏疾病/观点/习惯在某群体中“盛行”；pervasive 多形容抽象影响（常略带隐忧）无孔不入。",
-        pitfall: "❌ ubiquitous people（不可修饰人！） → ✅ ubiquitous smartphones / anxiety prevalent among young adults",
+        cat: "精准形容词 · 评价与程度",
+        b60: "small / little / not important",
+        b65: "minor / limited / modest",
+        b75: "negligible / marginal / trivial / superficial",
+        zh: "微乎其微的 / 边际的 / 肤浅的",
+        pattern: "have a negligible impact on...；yield only marginal gains；a superficial fix",
+        nuance: "让步反驳段极好用！negligible（可忽略不计的）用于弱化对方论据权重；marginal（微小的/边际的）常用于经济或数据对比。",
+        pitfall: "❌ negligible people（不用于形容人少） → ✅ a negligible proportion of users / marginal cost savings",
+        ex: "Without systemic grid reform, isolated household conservation measures yield only marginal reductions in national emissions."
+      },
+      {
+        cat: "精准形容词 · 评价与程度",
+        b60: "common / everywhere / popular",
+        b65: "widespread / increasingly popular / familiar",
+        b75: "ubiquitous / pervasive / prevalent / mainstream",
+        zh: "无处不在的 / 盛行的 / 深入渗透的",
+        pattern: "become ubiquitous in + 场景；prevalent among + 人群；pervasive influence/culture",
+        nuance: "ubiquitous 偏科技与事物随处可见；prevalent 偏疾病/观点/习惯在某群体中普遍；pervasive 常指抽象影响无孔不入。",
+        pitfall: "❌ ubiquitous people（不可修饰人！） → ✅ ubiquitous smartphones / burnout prevalent among young professionals",
         ex: "Smartphone notifications have become so ubiquitous that pervasive digital distraction is now prevalent among school-aged children."
       },
       {
-        cat: "模板替代",
-        old: "more and more people",
-        better: "a growing proportion of citizens / an increasing cohort",
-        zh: "越来越多的人",
-        pattern: "a growing proportion of + 复数具体群体（graduates, urbanites, households）+ 复数动词",
-        nuance: "把泛泛的 people 具体化为特定群体（commuters, consumers, mid-career workers）是 TR 与 LR 同时提分的最快途径。",
+        cat: "精准形容词 · 评价与程度",
+        b60: "good idea / practical / possible",
+        b65: "effective / realistic / workable",
+        b75: "viable / pragmatic / sustainable / cost-effective",
+        zh: "切实可行的 / 务实的 / 高性价比的",
+        pattern: "a viable alternative to...；a pragmatic approach to + V-ing；financially sustainable",
+        nuance: "viable 强调在现实条件下能落地运转；pragmatic 强调务实折中、不走极端；cost-effective 强调投入产出比高。",
+        pitfall: "❌ pragmatic to do（通常不作人称表语） → ✅ a pragmatic compromise / a viable long-term alternative",
+        ex: "Expanding preventive screening offers a far more cost-effective and viable strategy than relying solely on emergency hospital care."
+      },
+      {
+        cat: "精准形容词 · 评价与程度",
+        b60: "hard / difficult / complicated",
+        b65: "challenging / complex / demanding",
+        b75: "daunting / multifaceted / intricate / intractable",
+        zh: "令人生畏的 / 多维复杂的 / 棘手的",
+        pattern: "a multifaceted issue；a daunting task；an intractable conflict/problem",
+        nuance: "multifaceted（多面向的）非常适合大作文开头或主体段指出“某社会问题不能靠单一方法解决”。",
+        pitfall: "❌ a multifaceted exam（不搭） → ✅ a multifaceted socioeconomic challenge",
+        ex: "Youth unemployment is a multifaceted issue that cannot be resolved through university expansion alone."
+      },
+      {
+        cat: "精准形容词 · 评价与程度",
+        b60: "expensive / cheap",
+        b65: "costly / unaffordable vs. affordable / economical",
+        b75: "prohibitively expensive / financially burdensome vs. cost-effective / accessible",
+        zh: "高昂到难以负担 vs. 经济可负担",
+        pattern: "remain prohibitively expensive for + 群体；economically accessible to + 低收入人群",
+        nuance: "prohibitively expensive（贵到令人望而却步）是住房、医疗、高等教育话题的绝杀表达！",
+        pitfall: "❌ cheap education（cheap 带“廉价劣质”贬义） → ✅ affordable / accessible higher education",
+        ex: "While organic produce remains prohibitively expensive for many families, local farmers' markets can make fresh food more accessible."
+      },
+      {
+        cat: "精准形容词 · 评价与程度",
+        b60: "fast / quick vs. slow",
+        b65: "rapid / swift vs. gradual / slow-paced",
+        b75: "unprecedented / exponential / brisk vs. sluggish / incremental / stagnant",
+        zh: "前所未有的 / 迅猛的 vs. 缓慢迟滞的",
+        pattern: "at an unprecedented pace；exponential growth；sluggish economic recovery；incremental progress",
+        nuance: "incremental（渐进式的）既可用于描述变化温和，也可用来赞扬稳妥务实的改革；sluggish 在 Task 1 折线图中极出彩。",
+        pitfall: "❌ exponential increase（如果只是翻倍而非指数级增长会显夸张） → ✅ pronounced surge / brisk expansion",
+        ex: "Although digital adoption has advanced at an unprecedented pace, regulatory updates have remained comparatively sluggish."
+      },
+
+      // ====== 4. 高频名词 · 抽象概念 (8) ======
+      {
+        cat: "高频名词 · 抽象概念",
+        b60: "problem / trouble",
+        b65: "issue / challenge / difficulty",
+        b75: "dilemma / predicament / bottleneck / structural flaw",
+        zh: "两难困境 / 瓶颈 / 结构性缺陷",
+        pattern: "confront a thorny dilemma；expose a structural flaw in...；overcome a major bottleneck",
+        nuance: "dilemma 专指“两难选择”（如发展经济 vs 保护环境），不要把所有普通小麻烦都叫 dilemma。",
+        pitfall: "❌ solve a dilemma（多用 resolve/navigate/confront a dilemma） → ✅ policymakers confront a difficult dilemma",
+        ex: "Rising energy prices force governments to navigate a thorny dilemma between short-term affordability and long-term climate goals."
+      },
+      {
+        cat: "高频名词 · 抽象概念",
+        b60: "reason / cause",
+        b65: "factor / main cause / motivation",
+        b75: "underlying driver / catalyst / root cause / impetus",
+        zh: "底层驱动力 / 催化剂 / 根本诱因",
+        pattern: "a primary driver of...；serve as a catalyst for...；stem from underlying economic factors",
+        nuance: "driver / underlying driver 极适合原因段主题句；catalyst（催化剂）强调加速某一变革的触发因素。",
+        pitfall: "❌ the catalyst of the problem（多接 for 修饰变化/转型） → ✅ serve as a catalyst for educational reform",
+        ex: "Remote-work technologies served as a catalyst for suburban migration, while high city rents were the primary underlying driver."
+      },
+      {
+        cat: "高频名词 · 抽象概念",
+        b60: "result / effect",
+        b65: "consequence / outcome / impact",
+        b75: "ramification / repercussion / ripple effect / net benefit",
+        zh: "深远后果 / 负面反响 / 连锁效应 / 净收益",
+        pattern: "unintended ramifications；far-reaching repercussions；trigger a ripple effect across...",
+        nuance: "repercussion 几乎专指负面连锁后果；ramification 常用于复数（社会/经济衍生影响）；net benefit 专治利弊 outweigh 题！",
+        pitfall: "❌ positive repercussions（repercussion 偏贬义！） → ✅ positive outcomes / far-reaching economic repercussions",
+        ex: "Cutting arts education to save money can have unintended repercussions for a country's creative industries."
+      },
+      {
+        cat: "高频名词 · 抽象概念",
+        b60: "advantage / disadvantage",
+        b65: "benefit / strength vs. drawback / limitation",
+        b75: "merit / dividend / upside vs. trade-off / pitfall / shortcoming",
+        zh: "优势红利 vs. 权衡代价 / 隐患缺陷",
+        pattern: "weigh the merits against the trade-offs；entail hidden pitfalls；yield a demographic dividend",
+        nuance: "利弊题写 280 词时最忌讳重复 5 次 advantage/disadvantage，交替用 merit/upside 与 drawback/trade-off/pitfall 立刻稳上 LR 7.5。",
+        pitfall: "❌ every coin has two sides（严禁套用陈词滥调） → ✅ this development entails clear opportunities alongside notable trade-offs",
+        ex: "While high-density housing carries clear environmental merits, poorly planned towers can introduce social pitfalls such as isolation."
+      },
+      {
+        cat: "高频名词 · 抽象概念",
+        b60: "solution / way / method",
+        b65: "measure / approach / strategy",
+        b75: "policy intervention / remedy / mechanism / framework",
+        zh: "政策干预 / 补救措施 / 机制 / 制度框架",
+        pattern: "implement targeted policy interventions；establish a regulatory framework；a viable remedy for...",
+        nuance: "mechanism（机制）和 framework（框架）比 way/method 具体得多，能自然引出“税收/监管/激励如何运转”。",
+        pitfall: "❌ take a framework（动词错） → ✅ establish a regulatory framework / implement concrete measures",
+        ex: "Combating online misinformation requires a coordinated framework combining platform accountability with school-based media literacy."
+      },
+      {
+        cat: "高频名词 · 抽象概念",
+        b60: "people / everyone",
+        b65: "individuals / citizens / residents",
+        b75: "demographics / cohorts / stakeholders / commuters / households",
+        zh: "特定人群 / 利益相关方 / 家庭（去泛化）",
+        pattern: "low-income households；working-age cohorts；urban commuters；key stakeholders",
+        nuance: "把万能词 people 替换成当前话题对应的精准人群（consumers, graduates, patients, taxpayers），能同时拉高 TR 与 LR！",
+        pitfall: "❌ stakeholders 滥用于所有普通人 → ✅ 用于涉及多方博弈的政策/企业/教育/社区主体",
+        ex: "Congestion pricing affects urban commuters differently depending on whether low-income households have reliable rail alternatives."
+      },
+      {
+        cat: "高频名词 · 抽象概念",
+        b60: "government / company",
+        b65: "authorities / officials vs. businesses / firms",
+        b75: "policymakers / municipalities / regulators vs. multinational enterprises / corporate actors",
+        zh: "决策者 / 市政当局 / 监管机构 vs. 跨国企业",
+        pattern: "municipalities should...；policymakers face pressure to...；corporate actors must...",
+        nuance: "讨论城市交通/房价用 municipalities（市政当局）比泛泛的 government 精准一个档次！",
+        pitfall: "❌ the policymakers（泛指决策者不加 the） → ✅ policymakers must balance short-term growth with sustainability",
+        ex: "While national policymakers set carbon targets, local municipalities and corporate actors determine how effectively those targets are met."
+      },
+      {
+        cat: "高频名词 · 抽象概念",
+        b60: "money / cost / price",
+        b65: "funding / budget / expense",
+        b75: "public expenditure / fiscal burden / capital outlay / financial outlay",
+        zh: "公共开支 / 财政负担 / 资本投入",
+        pattern: "shoulder a heavy fiscal burden；justify substantial public expenditure on...；upfront capital outlay",
+        nuance: "基础设施或医疗类话题用 upfront capital outlay（前期资本投入）与 long-term returns 对比，极显商科/学术功底。",
+        pitfall: "❌ spend a fiscal burden（动词错） → ✅ alleviate / shoulder a growing fiscal burden",
+        ex: "Although building light rail requires a substantial upfront capital outlay, it reduces the long-term fiscal burden of road maintenance."
+      },
+
+      // ====== 5. 逻辑连接与模板替代 (6) ======
+      {
+        cat: "逻辑连接与模板替代",
+        b60: "nowadays / with the development of",
+        b65: "in modern society / in recent years",
+        b75: "in contemporary society / amid the rapid proliferation of / over the past few decades",
+        zh: "开篇时代背景（彻底告别中式模板）",
+        pattern: "Amid the rapid proliferation of [技术/现象], ...；In contemporary urban societies, ...",
+        nuance: "把空洞的“随着社会发展”换成紧扣题目的具体背景（如 amid rapid urbanisation / in an increasingly automated economy）。",
+        pitfall: "❌ Nowadays, with the development of technology...（6.0 模板重灾区） → ✅ Amid the rapid proliferation of generative AI...",
+        ex: "Amid the rapid proliferation of short-video platforms, concerns over adolescents' shrinking attention spans have intensified."
+      },
+      {
+        cat: "逻辑连接与模板替代",
+        b60: "more and more people",
+        b65: "an increasing number of people",
+        b75: "a growing proportion of [群体] / an expanding cohort of [群体] / increasingly",
+        zh: "越来越多的人（具体化+精炼）",
+        pattern: "a growing proportion of + 复数具体群体 + 复数动词；[群体] are increasingly opting to...",
+        nuance: "把 more and more people 改为副词 increasingly + 动词，句子更紧凑地道。",
         pitfall: "❌ a growing number of people is...（主谓一致错误） → ✅ a growing proportion of graduates are opting for...",
-        ex: "A growing proportion of graduates are opting for remote careers rather than relocating to overcrowded financial centres."
+        ex: "A growing proportion of university graduates are opting for flexible remote careers rather than relocating to overcrowded capitals."
       },
       {
-        cat: "模板替代",
-        old: "has advantages and disadvantages",
-        better: "entails both opportunities and trade-offs / is a double-edged shift",
-        zh: "利弊并存（去陈词滥调）",
-        pattern: "主语（趋势/政策）+ entails both [益处] and [代价/权衡]；brings tangible gains alongside notable drawbacks",
-        nuance: "trade-off（权衡取舍）比单纯说 disadvantage 更具学术成熟度，直接体现辩证思维。",
-        pitfall: "❌ every coin has two sides（严禁使用陈词滥调） → ✅ this transition entails clear trade-offs",
-        ex: "Rapid tourism expansion entails both economic opportunities for local vendors and ecological trade-offs for fragile coastlines."
+        cat: "逻辑连接与模板替代",
+        b60: "but / however (反复用)",
+        b65: "on the other hand / in contrast",
+        b75: "nevertheless / conversely / that said / whereas",
+        zh: "转折 / 对比 / 优雅让步",
+        pattern: "句首：Nevertheless, / That said, + 完整句；句内：Clause A, whereas Clause B（不能单独成句！）",
+        nuance: "That said 极适合在承认对方一点道理后自然转回主论点；conversely 仅用于完全相反的两面。",
+        pitfall: "❌ Whereas, older workers prefer cars.（连词误当副词！） → ✅ Younger adults favour transit, whereas older workers rely on cars.",
+        ex: "Digital textbooks cut printing costs; conversely, prolonged screen reading causes eye strain. That said, hybrid formats offer a pragmatic balance."
       },
       {
-        cat: "逻辑连接",
-        old: "but / however (反复用)",
-        better: "nevertheless / conversely / that said / whereas",
-        zh: "更丰富的转折与对比衔接",
-        pattern: "句首过渡：Nevertheless, / That said, + 完整句；句内对比：Clause A, whereas Clause B（不能单独成句！）",
-        nuance: "That said 用于先让步再轻微转折（极自然）；conversely 仅用于“完全相反的对比”；whereas 引导从句，切忌当成副词单独放句首加逗号。",
-        pitfall: "❌ Whereas, older workers prefer cars.（把连词当副词误用！） → ✅ Younger adults favour transit, whereas older workers rely on cars.",
-        ex: "Digital textbooks cut printing costs; conversely, prolonged screen reading can cause eye fatigue. That said, hybrid formats offer a sensible balance."
+        cat: "逻辑连接与模板替代",
+        b60: "so / because of this",
+        b65: "therefore / as a result",
+        b75: "consequently / thereby (+doing) / hence / in turn",
+        zh: "紧凑因果递进（拉高 GRA + CC）",
+        pattern: "完整句 + , thereby + V-ing；分号/句号 + Consequently, + 完整句；..., which in turn + 动词",
+        nuance: "thereby + V-ing 和 which in turn 是 7.5+ 考官最爱的隐性连贯表达，能把两个松散短句合为一个紧凑高分句。",
+        pitfall: "❌ ..., thereby it saves time.（thereby 后不接完整句！） → ✅ ..., thereby saving hours of commuting time.",
+        ex: "Remote work eliminates daily commuting, thereby freeing up hours for family life, which in turn boosts employee retention."
       },
       {
-        cat: "逻辑连接",
-        old: "so / because of this",
-        better: "consequently / thereby (+doing) / hence",
-        zh: "更紧凑的因果递进",
-        pattern: "完整句 + , thereby + V-ing（分词结果状语）；分号/句号 + Consequently, + 完整句；hence + 名词短语",
-        nuance: "thereby 是 7.5+ 黄金提分词，用逗号加动名词紧跟前句动作，自然压缩冗长从句并拉高 GRA 语法分！",
-        pitfall: "❌ ..., thereby it saves time.（thereby 后不能直接接完整句子！） → ✅ ..., thereby saving hours of commuting time.",
-        ex: "Remote work eliminates daily commuting, thereby freeing up hours for family life and lowering peak-hour traffic emissions."
+        cat: "逻辑连接与模板替代",
+        b60: "also / besides / what's more",
+        b65: "furthermore / moreover / in addition",
+        b75: "equally significant is... / beyond this / compounded by / not only ... but also",
+        zh: "高阶递进（告别机械罗列）",
+        pattern: "Equally significant is + 名词/the fact that...；Beyond [前文维度], ...；not only + 动词 A + but also + 动词 B",
+        nuance: "少用口语化的 besides 和 what's more；用 Beyond financial costs（承上启下回指前文）衔接，CC 轻松上 7.5–8.0。",
+        pitfall: "❌ Besides, ... 放段首过多显得口语松散 → ✅ Beyond economic gains, public parks also strengthen neighbourhood cohesion.",
+        ex: "Beyond reducing carbon emissions, expanding commuter rail also lowers household transport costs and eases inner-city congestion."
+      },
+      {
+        cat: "逻辑连接与模板替代",
+        b60: "for example / such as",
+        b65: "for instance / a clear example is",
+        b75: "a case in point is / notably / as illustrated by / exemplified by",
+        zh: "精准引出例证",
+        pattern: "A case in point is [国家/城市/政策], where...；..., as exemplified by [具体案例]",
+        nuance: "A case in point is... 后面接具体真实案例（如新加坡拥堵费、北欧再培训体系），避免假大空的“据某研究显示 80% 的人”。",
+        pitfall: "❌ A case in point is that...（后面直接接名词短语更地道） → ✅ A case in point is Singapore's electronic road pricing scheme.",
+        ex: "Smart urban tolling can fund cleaner transit; a case in point is London, where congestion charges directly finance electric buses."
+      },
+
+      // ====== 6. Task 1 图表专用替换 (6) ======
+      {
+        cat: "Task 1 图表专用替换",
+        b60: "go up / increase a lot",
+        b65: "rise sharply / grow rapidly / double",
+        b75: "experience a pronounced surge / climb steeply / treble / more than quintuple",
+        zh: "Task 1 显著上升与倍数变化",
+        pattern: "experience/witness + a pronounced surge；more than doubled/trebled/quintupled over the period",
+        nuance: "动词句（rose sharply）与名词化句（experienced a pronounced surge）交替使用，立刻拉开 GRA 差距。",
+        pitfall: "❌ skyrocketed crazily（过于口语/夸张） → ✅ accelerated sharply / surged from 8% to 52%",
+        ex: "Starting from a modest base of 3%, UK renewable electricity experienced a pronounced surge after 2010, finishing at 52%."
+      },
+      {
+        cat: "Task 1 图表专用替换",
+        b60: "go down / drop",
+        b65: "fall steadily / decrease markedly",
+        b75: "decline steadily / plummet / contract / halve / bottom out at",
+        zh: "Task 1 下降 / 暴跌 / 触底",
+        pattern: "plummeted from X to Y（骤降）；contracted by a third；bottomed out at X% in [Year]",
+        nuance: "plummet 只用于极其陡峭的断崖式下跌；温和下降用 edged down / dipped slightly / declined steadily。",
+        pitfall: "❌ plummeted slightly（语义矛盾！） → ✅ dipped slightly / plummeted sharply",
+        ex: "Coal's share in power generation contracted steadily throughout the 2000s before plummeting to a low of 4% in 2024."
+      },
+      {
+        cat: "Task 1 图表专用替换",
+        b60: "stay the same / not change",
+        b65: "remain stable / stay constant",
+        b75: "plateau at / level off at / hover around / fluctuate narrowly between",
+        zh: "Task 1 持平 / 趋稳 / 窄幅波动",
+        pattern: "plateaued at roughly X%（上升后进入平台期）；hovered around X%；fluctuated narrowly between X% and Y%",
+        nuance: "plateau 特指“上升之后停在高位持平”；hover around 适合小幅上下贴近某个数值。",
+        pitfall: "❌ fluctuated dramatically between 11% and 12%（幅度太小不能用 dramatically） → ✅ fluctuated narrowly between 9% and 14%",
+        ex: "After climbing to 40% in 2015, rail ridership plateaued at roughly that level, whereas walking hovered around 12%."
+      },
+      {
+        cat: "Task 1 图表专用替换",
+        b60: "be the highest / lowest",
+        b65: "rank first / have the smallest share",
+        b75: "maintain a commanding lead / dominate / trail far behind / account for the smallest fraction",
+        zh: "Task 1 极值与排名对比",
+        pattern: "maintained a commanding lead throughout...；overtook B by [Year]；trailed far behind at X%",
+        nuance: "Overview 与主体段做横向比较的核心词伙，让考官一眼看到你在做对比而不是念数字。",
+        pitfall: "❌ overtook higher than B（语义冗余） → ✅ overtook Japan by 2015 (25% versus 15%)",
+        ex: "Denmark maintained a commanding lead across the entire 25-year span, while Japan trailed far behind at just 26%."
+      },
+      {
+        cat: "Task 1 图表专用替换",
+        b60: "percentage / number / part",
+        b65: "proportion / figure / share",
+        b75: "accounted for / constituted / comprised / represented just under a quarter",
+        zh: "Task 1 占比与分数转换（避免重复 %）",
+        pattern: "[类别] accounted for / constituted + X%；nearly half (48%)；just over a third (35%)；roughly a fifth (19%)",
+        nuance: "把干巴巴的 48%, 24%, 33% 灵活转成 nearly half / roughly a quarter / a third，是 Task 1 LR 上 7.5 的捷径。",
+        pitfall: "❌ comprised of 30%（主动语态 comprise 不加 of！） → ✅ comprised 30% / accounted for 30%",
+        ex: "Private cars accounted for over half of all journeys among workers aged 51+, compared with barely a seventh among those aged 18–30."
+      },
+      {
+        cat: "Task 1 图表专用替换",
+        b60: "change / build / remove (地图与流程)",
+        b65: "replace with / construct / knock down",
+        b75: "demolish to make way for / repurpose as / pedestrianise / subject to / segregate",
+        zh: "Task 1 地图改造与流程图动词",
+        pattern: "has been demolished to make way for...；repurposed as...；is subjected to + 工序；Once [done], ...",
+        nuance: "地图题“过去→现在”务必用现在完成时被动语态；人工流程图通篇用一般现在时被动语态。",
+        pitfall: "❌ the warehouse was destroyed to build a hotel（destroy 偏灾害毁坏） → ✅ has been demolished to make way for a hotel",
+        ex: "The former industrial pier has been repurposed as a maritime museum, while the coastal road has been pedestrianised."
       }
     ];
 
@@ -2449,6 +3240,54 @@
           { text: "were destroyed and turned into", correct: false, note: "destroy 带有意外/灾害毁坏色彩，建筑拆迁改建优先用 demolish。" },
           { text: "have been demolished to make way for", correct: true, note: "地图题 8.0 黄金句式！现在完成时被动准确体现过去至今的改造，demolished to make way for 极其地道。" },
           { text: "disappeared and became", correct: false, note: "建筑不会自己‘消失’，缺乏规划改造的客观施动感。" }
+        ]
+      },
+      {
+        sentence: "Higher tuition fees can <strong style='color:var(--rose);'>stop poor students from</strong> attending top universities.",
+        options: [
+          { text: "deter low-income applicants from", correct: true, note: "精准！deter sb from doing sth（使某人望而却步），且将 poor students 升级为更正式的 low-income applicants。" },
+          { text: "curb poor students to", correct: false, note: "curb 不接 sb to do 结构，通常接不良趋势或行为名词。" },
+          { text: "forbid poor students into", correct: false, note: "学费高不是法律‘禁止’（forbid），语义与介词搭配均不准确。" }
+        ]
+      },
+      {
+        sentence: "Remote work removes daily commuting, <strong style='color:var(--rose);'>so it saves</strong> workers nearly two hours every day.",
+        options: [
+          { text: "thereby it saves", correct: false, note: "语法错误！thereby 后不能直接跟完整主谓句，应接 V-ing 分词。" },
+          { text: "thereby saving", correct: true, note: "Band 7.5–8.0 黄金结构！逗号 + thereby + V-ing 紧凑收束结果，同时提升 CC 与 GRA 分数。" },
+          { text: "because of this saving", correct: false, note: "句子结构残缺，非地道英语表达。" }
+        ]
+      },
+      {
+        sentence: "Public libraries provide quiet study spaces that are <strong style='color:var(--rose);'>very good for</strong> deep focus.",
+        options: [
+          { text: "highly conducive to", correct: true, note: "极其地道！be conducive to + 名词/动名词（有利于……），比 very good for 高出整整 1.5 分。" },
+          { text: "highly conducive for", correct: false, note: "介词误用！conducive 必须固定搭配介词 to，不能用 for。" },
+          { text: "very pivotal for", correct: false, note: "极限形容词 pivotal 不可加 very，且语义侧重‘关键’而非‘有利于氛围’。" }
+        ]
+      },
+      {
+        sentence: "Organic food remains <strong style='color:var(--rose);'>too expensive</strong> for many working-class households.",
+        options: [
+          { text: "prohibitively expensive", correct: true, note: "Band 7.5+ 高频搭配！prohibitively expensive 精准传达‘贵到令人买不起’。" },
+          { text: "heavily pricey", correct: false, note: "pricey 偏口语，且与 heavily 搭配不自然。" },
+          { text: "extensively costly", correct: false, note: "extensively 修饰范围而非价格高低，搭配失准。" }
+        ]
+      },
+      {
+        sentence: "Governments should <strong style='color:var(--rose);'>spend more money on</strong> preventive healthcare rather than emergency care alone.",
+        options: [
+          { text: "allocate a greater share of public expenditure to", correct: true, note: "标准 Band 8 公共政策表达！allocate ... to 精准替换 spend money on。" },
+          { text: "allocate more budget in", correct: false, note: "介词误用！allocate 必须搭配介词 to 或 for，不能用 in。" },
+          { text: "throw substantial money toward", correct: false, note: "throw money 带有‘乱花钱’的口语贬义，语体不符。" }
+        ]
+      },
+      {
+        sentence: "In Task 1 (Line Graph): After rising until 2015, rail ridership <strong style='color:var(--rose);'>stayed almost the same</strong> at around 40%.",
+        options: [
+          { text: "plateaued at", correct: true, note: "Task 1 折线图 7.5+ 标志性动词！plateau 精准表示‘上升后进入平稳平台期’。" },
+          { text: "froze completely on", correct: false, note: "freeze 不适合用来描述客流量占比趋稳，介词也应为 at。" },
+          { text: "fluctuated dramatically at", correct: false, note: "fluctuated dramatically 表示剧烈波动，与‘基本持平’意思相反。" }
         ]
       }
     ];
@@ -2896,6 +3735,10 @@
     let activeStructType = "opinion";
     let activeFrameCat = "全部";
 
+    function formatTemplateSlots(text) {
+      return escapeHtml(text).replace(/\[([^\]]+)\]/g, '<span class="tpl-slot">[$1]</span>');
+    }
+
     function renderStructuresTab() {
       const group = BLUEPRINTS[activeStructTask];
       const keys = Object.keys(group);
@@ -2907,6 +3750,9 @@
       ).join("");
 
       const bp = group[activeStructType];
+      const fullTemplateCopy = (bp.template || []).map(p => `[${p.tag}] ${p.text}`).join("\n\n");
+      const fullSampleCopy = (bp.sample || []).map(p => p.text).join("\n\n");
+
       document.getElementById("structDetailView").innerHTML = `
         <div class="two-col" style="margin-bottom:14px;">
           <div style="padding:12px 14px; border-radius:10px; background:var(--rose-soft); color:var(--rose); font-size:13px;">
@@ -2925,6 +3771,35 @@
             </div>
           `).join("")}
         </div>
+        ${bp.template && bp.sample ? `
+          <div class="template-sample-grid">
+            <div class="tpl-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="font-size:13.5px; color:var(--text);">📝 7.5 英文骨架模板 (Template)</strong>
+                <button class="btn btn-sm" data-copy="${escapeHtml(fullTemplateCopy)}">📋 复制模板</button>
+              </div>
+              <div>
+                ${bp.template.map(p => `
+                  <p class="tpl-para"><span class="tpl-label">${escapeHtml(p.tag)}</span>${formatTemplateSlots(p.text)}</p>
+                `).join("")}
+              </div>
+            </div>
+            <div class="tpl-box sample-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="font-size:13.5px; color:var(--accent);">🏆 本题型 Band 7.5 完整示范 (Sample)</strong>
+                <button class="btn btn-sm btn-soft" data-copy="${escapeHtml(fullSampleCopy)}">📋 复制范文</button>
+              </div>
+              <div style="font-size:12px; color:var(--text-secondary); padding:7px 10px; border-radius:6px; background:var(--bg-muted); border:1px solid var(--border);">
+                <strong>示范原题：</strong>${escapeHtml(bp.samplePrompt)}
+              </div>
+              <div>
+                ${bp.sample.map(p => `
+                  <p class="tpl-para"><span class="tpl-label">${escapeHtml(p.tag)}</span>${escapeHtml(p.text)}</p>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        ` : ""}
       `;
     }
 
@@ -3052,16 +3927,18 @@
 
     function renderLexiconTab() {
       const cats = ["全部", ...new Set(LEXICON_UPGRADES.map(x => x.cat))];
-      document.getElementById("lexCatPills").innerHTML = cats.map(c =>
-        `<button class="pill-btn ${c === activeLexCat ? "active" : ""}" data-lcat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
-      ).join("");
+      document.getElementById("lexCatPills").innerHTML = cats.map(c => {
+        const count = c === "全部" ? LEXICON_UPGRADES.length : LEXICON_UPGRADES.filter(x => x.cat === c).length;
+        return `<button class="pill-btn ${c === activeLexCat ? "active" : ""}" data-lcat="${escapeHtml(c)}">${escapeHtml(c)} (${count})</button>`;
+      }).join("");
 
       const q = (document.getElementById("lexSearchInput").value || "").trim().toLowerCase();
       const filtered = LEXICON_UPGRADES.filter(item => {
         const catOk = activeLexCat === "全部" || item.cat === activeLexCat;
         const searchOk = !q ||
-          item.old.toLowerCase().includes(q) ||
-          item.better.toLowerCase().includes(q) ||
+          item.b60.toLowerCase().includes(q) ||
+          item.b65.toLowerCase().includes(q) ||
+          item.b75.toLowerCase().includes(q) ||
           item.zh.toLowerCase().includes(q) ||
           item.ex.toLowerCase().includes(q) ||
           (item.pattern && item.pattern.toLowerCase().includes(q)) ||
@@ -3069,6 +3946,11 @@
           (item.pitfall && item.pitfall.toLowerCase().includes(q));
         return catOk && searchOk;
       });
+
+      document.getElementById("lexCountBadge").textContent =
+        filtered.length === LEXICON_UPGRADES.length
+          ? `共 ${LEXICON_UPGRADES.length} 组阶梯替换`
+          : `筛选出 ${filtered.length} / ${LEXICON_UPGRADES.length} 组`;
 
       const grid = document.getElementById("lexUpgradeGrid");
       if (filtered.length === 0) {
@@ -3078,12 +3960,14 @@
           <div class="lex-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <span class="badge badge-neutral">${escapeHtml(item.cat)} · ${escapeHtml(item.zh)}</span>
-              <button class="btn btn-sm" data-copy="${escapeHtml(item.better)}">📋 复制升级词</button>
+              <button class="btn btn-sm" data-copy="${escapeHtml(item.b75)}">📋 复制 7.5 词</button>
             </div>
             <div class="lex-arrow">
-              <span class="lex-old">${escapeHtml(item.old)}</span>
+              <span class="lex-old"><span class="band-tag">6.0</span>${escapeHtml(item.b60)}</span>
               <span style="color:var(--text-muted); font-weight:700;">→</span>
-              <span class="lex-new">${escapeHtml(item.better)}</span>
+              <span class="lex-mid"><span class="band-tag">6.5</span>${escapeHtml(item.b65)}</span>
+              <span style="color:var(--text-muted); font-weight:700;">→</span>
+              <span class="lex-new"><span class="band-tag">7.5</span>${escapeHtml(item.b75)}</span>
             </div>
             <div class="lex-usage-box">
               <div class="usage-row"><span class="usage-tag">用法结构</span><span>${escapeHtml(item.pattern)}</span></div>
